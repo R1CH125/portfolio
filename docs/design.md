@@ -1,0 +1,33 @@
+# Design notes
+
+**The idea:** this is how I ship. The home page opens on a toy factory line, and every section after it is work that went down that line.
+
+**Readers:** a recruiter with 30 seconds, and an engineer who wants to see how the work was done. Both should get what they need without playing with anything.
+
+## Rules
+
+- A toy does something an engineer does, and its result is worked out, not scripted. Models say that they are models.
+- Every claim comes from the resume, a README or the commit history. Teammates' work is credited to them.
+- CheckInn is a demo: Stripe is in test mode and no hotel is booked. RapidRelief and ThreadSafe are described as architecture and design.
+- No phone number on the site or in the resume file.
+
+## Look
+
+- **Objects** are isometric, with three flat tones and light from the left. In `lib/iso.ts`, `u` runs up the belt, `v` comes toward you and `z` is up. New objects are built from its boxes and rods, so they match.
+- **Colour:** pink ground `#F6D9D8`, pine ink `#12342B`, then solid tomato, cobalt, marigold and leaf. No gradients or soft shadows.
+- **Type:** Gabarito for headings and controls, Hanken Grotesk for reading, Spline Sans Mono for code only.
+- **Contrast on the ground:** ink 10.2, soft 5.7, leaf 5.0, cobalt 4.6. Tomato is 3.95, so it is for large text, or a background for white text (5.0). The focus ring is cobalt, and marigold on dark blocks (`--ring`).
+
+## Project pages
+
+The sections are stops on one lift. The crate and the belt it rides on are `position: sticky`, so they stay beside the text being read while the shaft and stations scroll past. No script is involved. Lamps turn green as the crate arrives in browsers with scroll-driven animations, and stay plain in others. On phones, wide figures stand in front of the lift.
+
+The shaft is CSS because its length depends on the text. The parts bolted to it are SVG from `lib/scene.ts`. Both use the same units, scaled by `--k` in `case.css`.
+
+## Motion and access
+
+- Things move when someone acts, and drawing loops stop when nothing is moving.
+- With reduced motion, results appear at once and the lift's crate stays at the first stop.
+- Nothing takes over the wheel or page scroll.
+- Toys work by mouse, touch and keyboard, and say their result to screen readers.
+- Pages hold from 320 to 1920 pixels wide, and from 360 with text at 200%.

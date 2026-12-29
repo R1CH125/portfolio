@@ -1,0 +1,30 @@
+import { links } from "@/lib/links";
+import { LineToy } from "./LineToy";
+
+/** The opening of the home page: who I am, and the line everything else on the page went down. */
+export function Line() {
+  return (
+    <header className="line" id="top">
+      <div className="line-in">
+        <div className="line-intro">
+          <h1>Richard Pham</h1>
+          <p className="line-lead">Software engineering student at San José State, looking for a summer 2027 internship.</p>
+          <p className="line-about">I lead <a href="#4pointo">4pointO</a>, a student app built by a team of 7, and led <a href="#checkinn">CheckInn</a>, a hotel booking demo. Graduating May 2028.</p>
+          <p className="links">
+            <a className="key" href={links.resume}>Resume</a>
+            <a href={links.github}>GitHub</a>
+            <a href={links.linkedin}>LinkedIn</a>
+            <a href={`mailto:${links.email}`}>Email</a>
+          </p>
+        </div>
+        <nav className="line-nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <LineToy />
+      </div>
+    </header>
+  );
+}

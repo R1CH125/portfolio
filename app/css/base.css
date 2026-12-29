@@ -1,0 +1,99 @@
+:root {
+  --ground: #F6D9D8; --shade: #DDAEB0; --ink: #12342B; --soft: #3E5A51; --white: #FFF9F7;
+  --tomato: #C93519; --tomato-lit: #EC4B2F; --cobalt: #3355DC; --cobalt-dark: #2039A6; --marigold: #FFC24A; --leaf: #126A3F;
+  /* Text on --ground: ink 10.2, soft 5.7, leaf 5.0, cobalt 4.6. Tomato is 3.95 there: large text only, or white text on it (5.0). */
+  --ring: var(--cobalt);
+  --head: var(--font-gabarito), "Trebuchet MS", sans-serif;
+  --body: var(--font-hanken), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); overflow-x: clip; }
+h1, h2, h3 { overflow-wrap: break-word; font-family: var(--head); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.code, .bk-code, .contact, .early-blue, .skip { --ring: var(--marigold); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: var(--white); padding: .7rem 1rem; }
+.skip:focus { top: 1rem; }
+.wrap { width: min(1240px, 100% - 7.5rem); margin-inline: auto; }
+
+/* Keys: a moulded cap on a solid base. Pressing one closes the gap. */
+.key { display: inline-block; font: 700 1.0625rem/1 var(--head); padding: .85rem 1.25rem .9rem; border: 0; border-radius: 9px; background: var(--cobalt); color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--cobalt-dark); transition: transform .09s, box-shadow .09s; }
+.key:hover { background: #2C4BCB; }
+.key:active { transform: translateY(5px); box-shadow: 0 0 0 var(--cobalt-dark); }
+.key-big { background: var(--tomato); box-shadow: 0 6px 0 #9C2612; font-size: 1.1875rem; padding: 1rem 1.4rem 1.05rem; }
+.key-big:hover { background: #BA2F15; }
+.key-big:active { transform: translateY(6px); box-shadow: 0 0 0 #9C2612; }
+.plain { background: none; border: 0; padding: .6rem 0; font-weight: 600; text-decoration: underline 2px; text-underline-offset: .22em; text-align: left; }
+.plain:hover { text-decoration-thickness: 3px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
+.links a { font-weight: 600; padding-block: .3rem; }
+.links a.key { padding: .85rem 1.25rem .9rem; font-weight: 700; }
+
+/* Small moulded choices, built on radio inputs: <label class="pick"><input type="radio"><span>Text</span></label> */
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-size: .9375rem; font-weight: 600; color: var(--soft); margin-bottom: .3rem; }
+.pick { position: relative; display: inline-block; margin: 0 .45rem .5rem 0; vertical-align: top; }
+.pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.pick span { display: block; font: 600 .9375rem/1 var(--head); padding: .55rem .7rem .6rem; border-radius: 7px; background: #F3DEDC; box-shadow: 0 3px 0 #CFA3A4; transition: transform .08s, box-shadow .08s; }
+.pick:hover span { background: #EFD3D1; }
+.pick input:checked + span { background: var(--ink); color: #fff; transform: translateY(3px); box-shadow: none; }
+.pick input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+/* A white bench that every tool on the site sits on. */
+.bench { background: var(--white); border-radius: 14px; padding: 1.4rem 1.5rem 1.5rem; box-shadow: 0 9px 0 #C98F92; }
+.note { font-size: .9375rem; line-height: 1.45; color: var(--soft); }
+.big { font: 600 1.4375rem/1.25 var(--head); }
+
+/* Screens stand on the page as solid blocks, lit from the left like the machine. */
+.slab { position: relative; --d: 26px; margin-right: var(--d); }
+.slab img { position: relative; width: 100%; }
+.slab::before { content: ""; position: absolute; left: 0; right: calc(var(--d) * -1); bottom: 100%; height: calc(var(--d) / 2); background: var(--lit); clip-path: polygon(var(--d) 0, 100% 0, calc(100% - var(--d)) 100%, 0 100%); }
+.slab::after { content: ""; position: absolute; left: 100%; width: var(--d); top: calc(var(--d) / -2); bottom: 0; background: var(--dark); clip-path: polygon(0 calc(var(--d) / 2), 100% 0, 100% calc(100% - var(--d) / 2), 0 100%); }
+.slab-tomato { --lit: #FF7A5E; --dark: #B9301A; } .slab-cobalt { --lit: #5B7BF2; --dark: #2039A6; } .slab-marigold { --lit: #FFC24A; --dark: #C97B0B; }
+
+main h2, footer h2 { font-weight: 800; font-size: min(clamp(2.3rem, 4.4vw, 3.6rem), 11.5vw); letter-spacing: -.03em; }
+
+@media (max-width: 74.9375rem) { .wrap { width: calc(100% - 4rem); } }
+@media (max-width: 47.5rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .pick span { padding: .72rem .7rem .76rem; }
+  .slab { --d: 14px; }
+  .bench { padding: 1.1rem 1rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) {
+  :root { --ring: Highlight; }
+  .key, .bench, .pick span { border: 1px solid; }
+  .pick input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+/* Folded on narrow screens, open on wide ones and on paper. Browsers without ::details-content keep the fold everywhere. */
+.more > summary { width: fit-content; padding-block: .6rem; font: 700 1.0625rem/1.3 var(--head); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
+.more[open] > summary { margin-bottom: 1rem; }
+@supports selector(::details-content) {
+  @media (width > 56.25rem), print { .more > summary { display: none; } .more::details-content { content-visibility: visible; } }
+}
+@media print {
+  @page { margin: 16mm; }
+  :root { --ground: #fff; --white: #fff; }
+  html { font-size: 10.5pt; } main *, footer * { color: #000 !important; }
+  nav, button, .skip, .lift, .stop-station, .line-view, .line-console, .line-shelf, .sorter-stage, .sorter-bench, .more > summary { display: none !important; }
+  .wrap { width: 100%; }
+  .early-blue, .contact, .skill-study, .exp-crate { background: none !important; padding-block: 1rem; margin-top: 1rem; }
+  .early-blue svg :is(polygon, path, ellipse, circle, rect), .early-login text { stroke-width: 1; }
+  .early-blue svg :is(polygon, path, ellipse, circle, rect) { fill: #fff !important; stroke: #000 !important; } .early-login text { fill: #000 !important; } .early-login .is-tip { fill: #000 !important; }
+  .skill-list fieldset, .contact-crate, .bk, .rf { display: none !important; } .skill-study { box-shadow: none !important; padding-inline: 0; } .skill-group li { background: none !important; box-shadow: none !important; border-color: transparent !important; }
+  .bench { box-shadow: none; border: 1px solid #999; }
+  .key { background: none; color: inherit; box-shadow: none; padding: 0; text-decoration: underline; }
+  main a[href^="http"]::after, footer a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: .85em; }
+  h2, h3 { break-after: avoid; } img, figure, .bench { break-inside: avoid; }
+}
+/* Scrolling code blocks clip an outer ring. */
+pre:focus-visible { outline-color: var(--marigold); outline-offset: -4px; }
