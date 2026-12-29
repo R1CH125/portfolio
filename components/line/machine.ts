@@ -107,7 +107,11 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
   }
   /** Far stations first, so near ones cover them. Labels follow the line, for the keyboard. */
   function stack() {
-    for (const id of [...order].reverse()) { bodies.append(parts[id].back); heads.append(parts[id].over); }
+    const far = [...order].reverse();
+    if (far.some((id, i) => bodies.children[i] !== parts[id].back)) {
+      svg.classList.add("is-built"); // elements that move in the page would drop in again
+      for (const id of far) { bodies.append(parts[id].back); heads.append(parts[id].over); }
+    }
     order.forEach((id, slot) => {
       const { label, hole, back, over, shade, out } = parts[id];
       if (labels.children[slot] !== label) labels.insertBefore(label, labels.children[slot] ?? null);
@@ -132,6 +136,7 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
   const loop = createLoop((dt) => {
     let moving = false;
     for (const p of all) moving = spring(p, dt) || moving;
+    moving = coast(dt) || moving;
     return camera.update(dt, calm.matches) || moving;
   }, () => calm.matches);
   const animate = (ms: number, step: (t: number) => void, how = ease.inOut) => loop.tween(ms, (t) => { step(t); drawCrate(); }, how);
@@ -152,6 +157,49 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
     cases.forEach((c, i) => c.setAttribute("fill", !(i in results) ? "#126A3F" : results[i] ? "#D8FF9E" : "#FF5B45"));
   };
   function setFlag(state: "" | "good" | "bad") { flag.dataset.state = state; if (!state) flag.removeAttribute("transform"); }
+
+  /* Play: what the factory does under the pointer when nothing is being sent */
+  const playing = new Set<StationId>();
+  /** One station does its job on nothing, with its lamp on. */
+  async function tryOut(id: StationId) {
+    const p = parts[id];
+    if (calm.matches || running || p.out || playing.has(id) || p.held !== null) return;
+    playing.add(id);
+    const was = p.back.dataset.state ?? "";
+    if (!was) p.back.dataset.state = "busy";
+    p.vz += 230;
+    const { ms, move } = STATIONS[id];
+    if (id === "ship" && !flag.dataset.state) flag.classList.add("is-waving");
+    await loop.tween(ms || 700, (t) => {
+      if (running) return;
+      p.motion = t < 1 ? move(t) : {};
+      p.taps.forEach((peg, i) => peg.setAttribute("transform", translate(0, t < 1 ? 12 * Math.max(0, Math.sin(Math.PI * (t * 5 - i))) : 0)));
+      drawStation(p);
+    }, ease.line);
+    stopPlaying(id);
+    if (!was && !running && p.back.dataset.state === "busy") p.back.dataset.state = "";
+  }
+  function stopPlaying(id: StationId) { playing.delete(id); if (id === "ship") flag.classList.remove("is-waving"); }
+  /** The waiting crate hops, and its fault peeks out. */
+  async function hop() {
+    if (calm.matches || running || hopping || crate.u !== START) return;
+    hopping = true;
+    await animate(420, (t) => { if (running) return; crate.z = BELT + 34 * Math.sin(Math.PI * t); crate.fault.lift = 14 * Math.sin(Math.PI * t); crate.squash = -0.06 * Math.sin(Math.PI * t); }, ease.line);
+    if (!running) await land(0.18);
+    hopping = false;
+  }
+  let hopping = false;
+  /** The belt follows the pointer along the line and coasts to a stop. The crate leans against it. */
+  const roll = { at: 0, speed: 0 };
+  function coast(dt: number) {
+    if (running || !roll.speed) return false;
+    roll.speed *= Math.exp(-3.2 * dt);
+    if (Math.abs(roll.speed) < 3) roll.speed = 0;
+    roll.at = (roll.at + roll.speed * dt + ROLLER_GAP * 1000) % ROLLER_GAP;
+    rollers.setAttribute("transform", translate(roll.at, -roll.at / 2));
+    if (!hopping && crate.u === START && crate.z === BELT) { crate.spin = clamp(-7, 7, -roll.speed / 70); drawCrate(); }
+    return roll.speed !== 0;
+  }
 
   /* A run */
   async function travel(to: number) {
@@ -260,12 +308,15 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
   /** Stops whatever is moving and puts everything back at the start. */
   function reset() {
     loop.clear();
+    for (const id of STATION_IDS) stopPlaying(id);
+    hopping = false;
+    roll.speed = roll.at = 0;
     conclude(null);
     camera.home();
     for (const p of all) { p.motion = {}; p.taps.forEach((peg) => peg.removeAttribute("transform")); lamp(p.id, ""); drawStation(p); }
     showCases([]);
     setFlag("");
-    lane.append(crateShade, crateEl);
+    if (crateEl.parentNode !== lane) lane.append(crateShade, crateEl);
     Object.assign(crate, { u: START, v: LANE, z: BELT, squash: 0, spin: 0 });
     rollers.removeAttribute("transform");
     drawCrate();
@@ -284,7 +335,9 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
   };
   function pick(event: Event) {
     const id = stationOf(event.target);
-    if (id && !running && !dragged) handlers.onPick(id);
+    if (!id || running || dragged) return;
+    void tryOut(id);
+    handlers.onPick(id);
   }
   /** Only a mouse drags. Touch keeps its swipes for scrolling, and has the buttons in the console. */
   function drag(down: PointerEvent) {
@@ -325,6 +378,23 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
     addEventListener("pointerup", drop, options);
     addEventListener("pointercancel", drop, options);
   }
+  /** A mouse passing over the line sets off whatever it touches. */
+  function pass(event: PointerEvent) {
+    if (event.pointerType !== "mouse" || running || event.buttons) return;
+    const id = stationOf(event.target);
+    if (id) void tryOut(id);
+    else if (event.target instanceof Element && crateEl.contains(event.target)) void hop();
+  }
+  function brush(event: PointerEvent) {
+    if (event.pointerType !== "mouse" || running || event.buttons || calm.matches) return;
+    const along = (event.movementX - event.movementY / 2) / 1.25;
+    if (!along) return;
+    roll.speed = clamp(-520, 520, roll.speed + along * 5);
+    loop.wake();
+  }
+  svg.addEventListener("pointerover", pass, { signal });
+  scroller.closest("header")?.addEventListener("pointermove", brush, { signal });
+  const built = window.setTimeout(() => svg.classList.add("is-built"), 1600);
   svg.addEventListener("click", pick, { signal });
   svg.addEventListener("pointerdown", drag, { signal });
   svg.addEventListener("keydown", (event) => {
@@ -353,10 +423,8 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
 
   // One small hop, once, to show the crate is there to be played with.
   let hint = window.setTimeout(async () => {
-    if (!visible || calm.matches || running) return;
-    await animate(420, (t) => { crate.z = BELT + 34 * Math.sin(Math.PI * t); crate.fault.lift = 14 * Math.sin(Math.PI * t); crate.squash = -0.06 * Math.sin(Math.PI * t); }, ease.line);
-    await land(0.18);
-  }, 1500);
+    if (visible) await hop();
+  }, 2000);
   const touched = () => { clearTimeout(hint); hint = 0; };
 
   return {
@@ -388,6 +456,8 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
     run(run: Run) {
       touched();
       conclude(null);
+      for (const p of all) p.motion = {};
+      crate.spin = roll.speed = 0;
       running = true;
       svg.classList.add("is-running");
       scroller.classList.add("is-following");
@@ -396,6 +466,7 @@ export function createMachine(svg: SVGSVGElement, scroller: HTMLElement, stage: 
     skip: loop.skip,
     destroy() {
       touched();
+      clearTimeout(built);
       reset();
       loop.stop();
       listening.abort();

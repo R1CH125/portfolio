@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Contact } from "@/components/sections/Contact";
 import { Drawing } from "@/components/Drawing";
+import { Letters } from "@/components/Letters";
 import { SiteHeader } from "@/components/SiteHeader";
 import { LIFT_FOOT, LIFT_TOP, platform, PLATFORM_VIEW, RIDER } from "@/lib/scene";
 import { type StationId } from "@/lib/stations";
@@ -25,7 +26,7 @@ export function CasePage({ title, summary, facts, actions, image, imageAlt, slab
       <SiteHeader />
       <main id="main">
         <div className="wrap case-top">
-          <h1>{title}</h1>
+          <h1 aria-label={title}><Letters text={title} /></h1>
           <div className="case-intro">
             <div>
               <p className="big">{summary}</p>

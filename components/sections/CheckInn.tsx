@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookingBench } from "@/components/booking/BookingBench";
+import { Letters } from "@/components/Letters";
 import { SendToLine } from "@/components/SendToLine";
 import { links } from "@/lib/links";
 import search from "@/public/work/checkinn-search.webp";
@@ -9,7 +10,7 @@ export function CheckInn() {
   return (
     <section className="wrap ci" id="checkinn" aria-labelledby="ci-title">
       <div className="ci-top">
-        <h2 id="ci-title">CheckInn</h2>
+        <h2 id="ci-title" aria-label="CheckInn"><Letters text="CheckInn" /></h2>
         <div>
           <p className="big">Hotel search and booking with live rates, where one guest can’t end up with two hotels for the same night.</p>
           <p>I was tech lead and full-stack developer on InnSight, a group of SJSU students, from August to December 2026.</p>

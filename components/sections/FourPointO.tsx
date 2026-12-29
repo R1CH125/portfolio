@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GradeSorter } from "@/components/grades/GradeSorter";
+import { Letters } from "@/components/Letters";
 import { SendToLine } from "@/components/SendToLine";
 import { links } from "@/lib/links";
 import desktop from "@/public/work/4pointo-desktop.webp";
@@ -10,7 +11,7 @@ export function FourPointO() {
   return (
     <section id="4pointo" className="wrap fpo" aria-labelledby="fpo-name">
       <div className="fpo-top">
-        <h2 id="fpo-name">4pointO</h2>
+        <h2 id="fpo-name" aria-label="4pointO"><Letters text="4pointO" /></h2>
         <div>
           <p className="big">A desktop in the browser for SJSU students, with classes, grades, due dates and syllabi in one place.</p>
           <p>I&rsquo;m the project manager and a developer on a team of 7 student developers. It&rsquo;s live to try as a guest, ahead of its public launch.</p>

@@ -27,8 +27,10 @@ The shaft is CSS because its length depends on the text. The parts bolted to it 
 
 ## Motion and access
 
-- Things move when someone acts, and drawing loops stop when nothing is moving.
-- With reduced motion, results appear at once and the lift's crate stays at the first stop.
+- Things react to the pointer by doing their own job: machines work, belts roll, crates lift, screens come forward. The page styles are in `alive.css` and the factory is in `machine.ts` (`tryOut`, `hop`, `coast`).
+- The factory drops into place once as the page opens, and Experience crates ride in on scroll. Everything else waits for someone to act, and drawing loops stop when nothing is moving.
+- Lifts on buttons are for a mouse only, so nothing stays raised after a tap.
+- With reduced motion, `alive.css` does not apply, results appear at once and the lift's crate stays at the first stop.
 - Nothing takes over the wheel or page scroll.
 - Toys work by mouse, touch and keyboard, and say their result to screen readers.
 - Pages hold from 320 to 1920 pixels wide, and from 360 with text at 200%.

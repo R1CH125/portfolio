@@ -12,6 +12,7 @@
 .line-view { position: relative; }
 .line-stage { position: absolute; left: var(--ox); width: var(--w); aspect-ratio: 1440 / 860; transform-origin: 0 0; pointer-events: none; }
 .line-stage svg { display: block; width: 100%; height: 100%; overflow: visible; user-select: none; }
+.line [data-part="crate"] { pointer-events: auto; }
 .is-following .line-stage { will-change: transform; } /* its own layer, so a run repaints nothing else */
 .line-station, .line-label, [data-hole] { pointer-events: auto; cursor: pointer; }
 .is-dragging { cursor: grabbing; } .is-dragging * { cursor: grabbing !important; }
@@ -27,6 +28,7 @@
 .line .cloth { transition: fill .15s; }
 .line [data-state=good] .cloth { fill: #20925A; animation: line-wave .3s ease-in-out 5 alternate; }
 .line [data-state=bad] .cloth { fill: #E0331A; }
+.line .is-waving .cloth { animation: line-wave .25s ease-in-out 4 alternate; }
 @keyframes line-wave { from { transform: skewY(-9deg); } to { transform: skewY(10deg) scaleX(.94); } }
 
 .line-label text { font: 700 20px/1 var(--type); fill: var(--ink); }

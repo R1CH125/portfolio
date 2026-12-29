@@ -36,6 +36,8 @@ const BODY = box(0, 0, 0, SIZE.u, SIZE.v, SIZE.z, "chalk");
 const CLASS_CAP = box(0, 0, SIZE.z, SIZE.u, SIZE.v, 7, "cobalt");
 const gradeCap = (paint: Paint) => box(9, 6, SIZE.z + 7, SIZE.u - 18, SIZE.v - 12, 9, paint);
 const GRADE_CAP = gradeCap("marigold"), GUESS_CAP = gradeCap("tomato");
+/** The ground the block stands on, so it stays under the pointer while it is lifted. */
+const UNDER = `M${[at(0, 0, SIZE.z), at(SIZE.u, 0, SIZE.z), at(SIZE.u, SIZE.v), at(0, SIZE.v)].map(({ x, y }) => `${x} ${y}`).join("L")}Z`;
 const LABEL = at(0, SIZE.v, SIZE.z);
 
 const Art = memo(function Art({ svg }: { svg: string }) {
@@ -47,11 +49,14 @@ function BlockArt({ block, pose, guessed }: { block: Block; pose: Pose; guessed:
   const foot = at(SIZE.u / 2, SIZE.v / 2);
   const wide = 1 + 0.1 * pose.squash, tall = 1 - 0.16 * pose.squash;
   return (
-    <g transform={`translate(${p.x + foot.x} ${p.y + foot.y}) scale(${wide} ${tall}) translate(${-foot.x} ${-foot.y})`}>
+    <g className="sorter-block" transform={`translate(${p.x + foot.x} ${p.y + foot.y}) scale(${wide} ${tall}) translate(${-foot.x} ${-foot.y})`}>
+      <path d={UNDER} fill="transparent" />
+      <g className="sorter-lift">
       <Art svg={BODY} />
       <text className="sorter-print" transform={`matrix(1 -.5 0 1 ${LABEL.x + SIZE.u / 2} ${LABEL.y - SIZE.u / 4})`} y="18.5" textAnchor="middle" fontSize={Math.min(16, 104 / block.label.length)} fill={INK}>{block.label}</text>
       {pose.hasClass && <Art svg={CLASS_CAP} />}
       {pose.hasGrade && <Art svg={guessed ? GUESS_CAP : GRADE_CAP} />}
+      </g>
     </g>
   );
 }

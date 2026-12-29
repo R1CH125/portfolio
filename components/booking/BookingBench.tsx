@@ -144,7 +144,7 @@ export function BookingBench() {
             const waits = state.requests[other(tab)] && !state.requests[tab]?.line;
             return (
               <svg viewBox={VIEW} key={tab} style={{ zIndex: stored + 1 || (waits || state.requests[tab]?.waiting ? 5 : 4) }}>
-                <g className="bk-brick" data-stored={stored >= 0 || undefined} style={{ transform: place(brickSpot(state, tab, stays[tab])) }}
+                <g className="bk-brick" data-tab={tab} data-stored={stored >= 0 || undefined} style={{ transform: place(brickSpot(state, tab, stays[tab])) }}
                   dangerouslySetInnerHTML={{ __html: brick(tab, HOTEL[tab], NIGHTS, leanOf(state, tab)) }} />
               </svg>
             );

@@ -9,6 +9,7 @@ import "./css/home.css";
 import "./css/grades.css";
 import "./css/booking.css";
 import "./css/case.css";
+import "./css/alive.css";
 
 const gabarito = Gabarito({ subsets: ["latin", "latin-ext"], variable: "--font-gabarito" });
 const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });

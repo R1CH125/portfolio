@@ -35,7 +35,7 @@ export function LoginDiagram() {
         {messages.map((m, i) => {
           const a = lane[m.from], b = lane[m.to], y = rowY(i), way = Math.sign(b - a);
           return (
-            <g key={m.text}>
+            <g key={m.text} className="is-step" style={{ "--i": i } as React.CSSProperties}>
               <path d={`M${a} ${y}H${b}`} strokeDasharray={m.reply ? "8 5" : undefined} />
               <path d={`M${b} ${y}l${-9 * way} -5v10z`} className="is-tip" />
               <text x={Math.min(a, b) + 10} y={y - 7}>{m.text}</text>

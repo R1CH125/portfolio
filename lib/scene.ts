@@ -69,7 +69,7 @@ export function wholeLine(paint: Paint) {
 export function platform(id: StationId) {
   return box(-52, -90, -14, 108, 152, 14, ["#EBCFCD", "#F7EBE8", "#FFF7F5"])
     + poly([[-52, 2, 0], [56, 2, 0], [56, 58, 0], [-52, 58, 0]], "#1C4A3D")
-    + station(id) + STATIONS[id].over;
+    + station(id) + `<g class="over over-${id}">${STATIONS[id].over}</g>`;
 }
 export const PLATFORM_VIEW = "-146 -200 266 274";
 

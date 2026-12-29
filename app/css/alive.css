@@ -1,0 +1,108 @@
+/*
+ * What moves under the pointer. Each thing does its own job: machines work, belts roll, crates lift, screens come forward.
+ * All of it is skipped for people who ask for less motion. The factory's own movement is in components/line/machine.ts.
+ */
+@property --deep { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.letters-word { white-space: nowrap; }
+.letters b { font-weight: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --spring: cubic-bezier(.3, 2.2, .5, 1); }
+
+  /* Names. The outer box stays put, so a letter never jumps out from under the pointer. */
+  .letters-word > span, .letters b { display: inline-block; }
+  .line-intro .letters-word > span { pointer-events: auto; }
+  .letters b { transition: transform .55s var(--spring), color .45s, text-shadow .3s; }
+  .letters span[data-paint]:hover b { transform: translateY(-.13em) rotate(-3deg); color: var(--up); text-shadow: .012em .012em 0 var(--down), .024em .024em 0 var(--down), .036em .036em 0 var(--down), .048em .048em 0 var(--down); transition-duration: .1s, .05s, .1s; }
+  .letters span[data-paint="1"]:hover b, .letters span[data-paint="3"]:hover b { transform: translateY(-.13em) rotate(3deg); }
+  /* The letters on both sides rise a little too, so a sweep of the mouse travels through the name. */
+  .letters span:hover + span[data-paint] b, .letters span[data-paint]:has(+ span:hover) b { transform: translateY(-.06em); transition-duration: .14s; }
+  .letters [data-paint="0"] { --up: #EC4B2F; --down: #8E1F0C; } .letters [data-paint="1"] { --up: #3355DC; --down: #1A2F88; }
+  .letters [data-paint="2"] { --up: #F2A51F; --down: #A15F05; } .letters [data-paint="3"] { --up: #20925A; --down: #0B4629; }
+  .letters [data-paint="4"] { --up: #E0628F; --down: #8F2C52; }
+
+  /* The factory is put together as the page opens. machine.ts ends this, so moving a station never replays it. */
+  .line-stage svg:not(.is-built) :is([data-back], [data-over]) { animation: build .5s cubic-bezier(.5, 0, .8, .6) backwards; }
+  .line-stage svg:not(.is-built) [data-part="crate"] { animation: build .45s .78s cubic-bezier(.5, 0, .8, .6) backwards; }
+  .line-stage svg:not(.is-built) [data-station="write"] { animation-delay: .08s; } .line-stage svg:not(.is-built) [data-station="types"] { animation-delay: .16s; }
+  .line-stage svg:not(.is-built) [data-station="units"] { animation-delay: .24s; } .line-stage svg:not(.is-built) [data-station="browser"] { animation-delay: .32s; }
+  .line-stage svg:not(.is-built) [data-station="review"] { animation-delay: .4s; } .line-stage svg:not(.is-built) [data-station="ship"] { animation-delay: .48s; }
+  @keyframes build { from { translate: 0 -900px; } 78% { translate: 0 0; animation-timing-function: ease-out; } 88% { translate: 0 -12px; animation-timing-function: ease-in; } }
+
+  /* Links and small choices. Lifts are for a mouse: on a touch screen they would stay up after the tap. */
+  a, .plain { transition: text-underline-offset .18s, text-decoration-thickness .18s; }
+  @media (hover: hover) {
+    a:not(.key):hover, .plain:hover { text-underline-offset: .32em; }
+    .key { transition: transform .16s, box-shadow .16s, background .16s; }
+    .key:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--cobalt-dark); }
+    .key-big:hover { box-shadow: 0 9px 0 #9C2612; }
+    .key:active { transform: translateY(5px); box-shadow: 0 0 0 var(--cobalt-dark); transition-duration: .05s; } .key-big:active { transform: translateY(6px); box-shadow: 0 0 0 #9C2612; }
+    .pick span { transition: transform .2s var(--spring), box-shadow .2s, background .15s; }
+    .pick:hover input:not(:checked, :disabled) + span { transform: translateY(-3px); box-shadow: 0 6px 0 #CFA3A4; }
+
+    /* Screens come toward you. The front moves back along the block's own depth, so the far edge stays still. */
+    .slab { --deep: 0px; transition: --deep .4s cubic-bezier(.2, 1.5, .4, 1), transform .4s cubic-bezier(.2, 1.5, .4, 1); }
+    .slab::before { right: calc((var(--d) + var(--deep)) * -1); height: calc((var(--d) + var(--deep)) / 2); clip-path: polygon(calc(var(--d) + var(--deep)) 0, 100% 0, calc(100% - var(--d) - var(--deep)) 100%, 0 100%); }
+    .slab::after { width: calc(var(--d) + var(--deep)); top: calc((var(--d) + var(--deep)) / -2); clip-path: polygon(0 calc((var(--d) + var(--deep)) / 2), 100% 0, 100% calc(100% - (var(--d) + var(--deep)) / 2), 0 100%); }
+    .slab:hover { --deep: 22px; transform: translate(-22px, 11px); }
+
+    .skill-group li { transition: transform .22s var(--spring), background .18s, color .18s, box-shadow .18s; cursor: default; }
+    .skill-group li:hover { transform: translateY(-5px) rotate(-1.5deg); }
+    .skill-group li:nth-child(even):hover { transform: translateY(-5px) rotate(1.5deg); }
+    .skill-list:not(:has([value=designs]:checked)) .skill-group li:not(:hover) { transition-delay: 0s; }
+    .skill-study { transition: transform .25s, box-shadow .25s; } .skill-study:hover { transform: translateY(-6px); box-shadow: 0 16px 0 #C97B0B; }
+    .bk-tab { transition: transform .22s; } .bk-tab:hover { transform: translateY(-4px); }
+  }
+
+  /* Experience: the crate lifts and its belt runs on underneath, three months at a time. */
+  .exp-crate { transition: transform .35s var(--spring); }
+  .exp-lanes li:hover .exp-crate { transform: translate(8px, -16px); }
+  @media (width > 56.25rem) {
+    .exp-belt { transition: background-position 1.3s cubic-bezier(.3, 0, .3, 1); }
+    .exp-lanes li:hover .exp-belt { background-position-x: calc(50vw + 100cqw / 3); }
+  }
+  /* It also rides in as you reach it. */
+  @supports (animation-timeline: view()) {
+    .exp-lanes li { view-timeline: --lane; }
+    .exp-crate { animation: ride-in linear backwards; animation-timeline: --lane; animation-range: entry 0% entry 130%; }
+    @keyframes ride-in { from { translate: -34vw 0; } }
+  }
+
+  /* Earlier projects: each toy works, and passes a parcel to the next one. */
+  .early-flow .bit { transform-box: fill-box; transform-origin: 50% 100%; }
+  .early-flow li:hover .bit { animation: bit-hop .55s calc(var(--i, 0) * .11s) ease-in-out 2; }
+  .early-flow li:hover .bit-pump { animation: bit-pump .5s ease-in-out 3; }
+  .early-flow li:hover .bit-lean { animation: bit-lean .5s ease-in-out 2; }
+  @keyframes bit-hop { 40% { transform: translateY(-13px) scale(.98, 1.03); } 80% { transform: scale(1.04, .95); } }
+  @keyframes bit-pump { 50% { transform: translateY(13px); } }
+  @keyframes bit-lean { 25% { transform: translateY(-9px) rotate(-7deg); } 70% { transform: rotate(5deg); } }
+  @media (width > 56.25rem) {
+    .early-flow li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: 3.4rem; top: calc(5.4rem - 5px); width: 16px; height: 16px; border-radius: 4px; background: var(--tomato-lit); opacity: 0; }
+    .early-flow li:not(:last-child):hover::after { animation: parcel 1.1s .15s cubic-bezier(.5, 0, .4, 1) infinite; }
+    .early-blue .early-flow li::after { background: var(--marigold); }
+    @keyframes parcel { from { left: 3.4rem; opacity: 1; } 85%, to { left: calc(100% + 3.4rem); opacity: 1; } }
+  }
+  /* The login plays through in order. */
+  .early-login:hover .is-step { animation: step .45s calc(var(--i) * .2s) ease-out backwards; }
+  @keyframes step { from { opacity: 0; } 50% { opacity: 1; stroke-width: 4; } }
+
+  /* Blocks in the grade sorter and the booking bench. */
+  .sorter-lift { transition: transform .3s var(--spring); } .sorter-block:hover .sorter-lift { transform: translateY(-15px); }
+  .bk-brick { transition: transform .42s cubic-bezier(.3, .9, .4, 1), translate .3s var(--spring); }
+  .bk-scene .bk-brick { pointer-events: auto; }
+  .bk-brick:hover, .bk:has(.bk-tab[data-tab="A"]:hover) .bk-brick[data-tab="A"], .bk:has(.bk-tab[data-tab="B"]:hover) .bk-brick[data-tab="B"] { translate: 0 -10px; }
+
+  /* Project pages: a station works when you point at it, or at the words beside it. */
+  .stop-station .over { transform-box: fill-box; }
+  .stop-station:hover .over, .stop:has(h2:hover) .over { animation: over-press .65s ease-in-out 2; }
+  .stop-station:hover :is(.over-write, .over-review), .stop:has(h2:hover) :is(.over-write, .over-review) { animation-name: over-sweep; }
+  .stop-station:hover .flag, .stop:has(h2:hover) .flag { transform-box: fill-box; transform-origin: 0 50%; animation: line-wave .3s ease-in-out 6 alternate; }
+  @keyframes over-press { 30% { transform: translateY(-7px); } 45%, 62% { transform: translateY(12px); } }
+  @keyframes over-sweep { 25% { transform: translate(14px, -7px); } 75% { transform: translate(-14px, 7px); } }
+  .lift-ride svg { pointer-events: auto; transition: translate .35s var(--spring); } .lift-ride svg:hover { translate: 0 -12px; }
+
+  /* The last crate is keen to be sent. */
+  .contact-crate { overflow: visible; } .contact-crate .contact-box { pointer-events: auto; }
+  .contact-box:hover, .contact .wrap:has(.contact-mail:hover, .contact-copy .key:hover) .contact-box { animation: keen .75s ease-in-out; }
+  @keyframes keen { 18% { transform: scale(1.05, .92); } 45% { transform: translateY(-26px) rotate(-3deg) scale(.98, 1.03); } 72% { transform: scale(1.05, .93); } 86% { transform: scale(.99, 1.02); } }
+}
