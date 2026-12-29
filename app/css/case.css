@@ -1,15 +1,15 @@
 /* A project page is one long belt: each section is a stop, with its station standing beside it. */
 .case-top { padding-top: 3rem; }
-.case-top h1 { font: 800 clamp(min(3.8rem, 20vw), 11vw, 9rem)/.86 var(--head); letter-spacing: -.045em; margin-left: -.04em; }
-.case-intro { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem 4rem; margin-top: 1.8rem; align-items: start; }
-.case-intro .big { font-size: clamp(1.4rem, 2.2vw, 1.8rem); max-width: 30rem; }
-.case-intro .links { margin-top: 1.4rem; }
-.case-facts { display: grid; gap: .55rem; } .case-facts div { display: flex; flex-wrap: wrap; } .case-facts dd { flex: 1 1 min(13rem, 100%); min-width: 0; } .case-facts dt { flex: 0 0 6.5rem; font: 700 1.0625rem/1.5 var(--head); }
-.case-shot { margin-top: 3.4rem; }
+.case-top h1 { font: 800 min(clamp(4rem, 10vw, 9rem), 20vw)/1 var(--type); letter-spacing: -.03em; margin-left: -.04em; }
+.case-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem var(--s-col); margin-top: 1.8rem; align-items: start; }
+.case-intro .big { font-size: clamp(1.4rem, 1.9vw, 1.75rem); max-width: 34rem; }
+.case-intro .links { margin-top: 1.8rem; }
+.case-facts { display: grid; gap: .9rem; } .case-facts div { display: flex; flex-wrap: wrap; } .case-facts dd { flex: 1 1 min(13rem, 100%); min-width: 0; } .case-facts dt { flex: 0 0 6.5rem; font-weight: 700; }
+.case-shot { margin-top: var(--s-part); }
 
 /* The lift. --k is the size of one unit in lib/scene.ts. */
 .stops, .case-next { --k: .84px; }
-.stops { position: relative; margin-top: 6rem; }
+.stops { position: relative; margin-top: 8rem; }
 .lift { position: absolute; z-index: 1; left: 0; top: calc(-20 * var(--k)); bottom: 0; width: calc(68 * var(--k)); }
 .lift-shaft { position: absolute; inset: 0; padding-top: calc(50 * var(--k)); overflow: clip; background: #1C4A3D; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8 * var(--k)), calc(52 * var(--k)) 100%, 0 calc(100% - 26 * var(--k))); }
 .lift-shaft::after { content: ""; position: absolute; inset: 0; border: solid #A5B8B0; border-width: 0 calc(5 * var(--k)); width: calc(52 * var(--k)); box-shadow: calc(16 * var(--k)) 0 0 #FFF7F5; }
@@ -21,23 +21,23 @@
 .lift-top { left: calc(-18 * var(--k)); top: calc(-87 * var(--k)); width: calc(104 * var(--k)); }
 .lift-foot { left: calc(-70 * var(--k)); bottom: calc(-47 * var(--k)); width: calc(170 * var(--k)); }
 
-.stop { position: relative; display: grid; grid-template-columns: calc(314 * var(--k)) minmax(0, 1fr); column-gap: 2.5rem; padding-bottom: 6.5rem; }
+.stop { position: relative; display: grid; grid-template-columns: calc(314 * var(--k)) minmax(0, 1fr); column-gap: 2.5rem; padding-bottom: 8.5rem; }
 .stop-station { overflow: visible; width: calc(266 * var(--k)); margin-left: calc(48 * var(--k)); }
 .stop-text { position: relative; z-index: 2; padding-top: 2.4rem; }
-.stop h2 { font-size: min(clamp(2rem, 3.6vw, 3rem), 10vw); }
-.stop h3 { font-size: min(1.5rem, 8.5vw); font-weight: 700; margin-top: 2.2rem; }
-.stop-text > p { max-width: 42rem; margin-top: 1rem; }
-.stop-text > .bench, .stop-text > figure { margin-top: 2rem; }
-.stop-text figcaption { margin-top: .8rem; }
-.code { background: var(--ink); color: #FBE9E7; border-radius: 12px; } .code pre { overflow-x: auto; padding: 1.3rem 1.4rem; font: 400 .9rem/1.6 var(--mono); } .code code { font: inherit; } .stop-text .code figcaption { margin: 0; padding: 0 1.4rem 1.2rem; font-size: .9375rem; color: #E9CFCC; }
+.stop h2 { font-size: min(clamp(2rem, 3.4vw, 3rem), 10vw); }
+.stop h3 { margin-top: 2.8rem; }
+.stop-text > p { max-width: 42rem; margin-top: 1.2rem; }
+.stop-text > .bench, .stop-text > figure { margin-top: 2.6rem; }
+.stop-text figcaption { margin-top: 1rem; }
+.code { background: var(--ink); color: #FBE9E7; border-radius: 16px; } .code pre { overflow-x: auto; padding: 1.7rem 1.8rem; font: 400 .9375rem/1.75 var(--mono); } .code code { font: inherit; } .stop-text .code figcaption { margin: 0; padding: 0 1.8rem 1.6rem; font-size: var(--t-small); color: #E9CFCC; }
 /* The last thing on the page stands beside the pad where the crate lands. */
-.case-next { position: relative; margin-top: calc(-52 * var(--k)); padding: 0 0 7rem calc(314 * var(--k) + 2.5rem); } .case-next a { display: inline-block; font: 800 clamp(min(2rem, 8.5vw), 5vw, 4rem)/1 var(--head); letter-spacing: -.03em; }
+.case-next { position: relative; margin-top: calc(-52 * var(--k)); padding: 0 0 7rem calc(314 * var(--k) + 2.5rem); } .case-next a { display: inline-block; font: 800 clamp(min(2rem, 8.5vw), 5vw, 4rem)/1.1 var(--type); letter-spacing: -.02em; }
 @media (max-width: 74.9375rem) { .stops, .case-next { --k: .7px; } }
 @media (max-width: 56.25rem) {
   .case-top { padding-top: 1.6rem; } .case-intro { grid-template-columns: minmax(0, 1fr); }
   .stops, .case-next { --k: .42px; }
   .stops { margin-top: 4.5rem; } .case-next { padding: 0 0 5rem 3.4rem; }
-  .stop { display: block; padding: 0 0 4rem 2.75rem; }
+  .stop { display: block; padding: 0 0 5.5rem 2.75rem; }
   .stop-station { margin-left: calc(48 * var(--k) - 2.75rem); }
   .stop-text { padding-top: .5rem; }
   /* Wide things stand in front of the lift, and the crate passes behind them. */

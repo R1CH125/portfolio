@@ -16,7 +16,6 @@ export function CheckInn() {
           <p className="links">
             <a className="key" href={links.checkInn}>Open CheckInn</a>
             <Link href="/work/checkinn">How CheckInn was built</Link>
-            <SendToLine item="stays">Send its booking rule down the line</SendToLine>
           </p>
         </div>
       </div>
@@ -33,6 +32,7 @@ export function CheckInn() {
         </div>
       </div>
       <BookingBench />
+      <p><SendToLine item="stays">Send its booking rule down the line</SendToLine></p>
     </section>
   );
 }

@@ -15,7 +15,8 @@
 
 - **Objects** are isometric, with three flat tones and light from the left. In `lib/iso.ts`, `u` runs up the belt, `v` comes toward you and `z` is up. New objects are built from its boxes and rods, so they match.
 - **Colour:** pink ground `#F6D9D8`, pine ink `#12342B`, then solid tomato, cobalt, marigold and leaf. No gradients or soft shadows.
-- **Type:** Gabarito for headings and controls, Hanken Grotesk for reading, Spline Sans Mono for code only.
+- **Type:** Gabarito for everything, so the words match the lettering on the machines. Spline Sans Mono for code only. Sizes are the `--t-` values in `base.css`.
+- **Space:** sections, parts and columns use the `--s-` values in `base.css`, and columns split down the middle so the text keeps one edge down the page.
 - **Contrast on the ground:** ink 10.2, soft 5.7, leaf 5.0, cobalt 4.6. Tomato is 3.95, so it is for large text, or a background for white text (5.0). The focus ring is cobalt, and marigold on dark blocks (`--ring`).
 
 ## Project pages

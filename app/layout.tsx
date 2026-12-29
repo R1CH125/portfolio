@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gabarito, Hanken_Grotesk, Spline_Sans_Mono } from "next/font/google";
+import { Gabarito, Spline_Sans_Mono } from "next/font/google";
 import { links } from "@/lib/links";
 import { siteUrl } from "@/lib/site";
 import "./css/base.css";
@@ -11,7 +11,6 @@ import "./css/booking.css";
 import "./css/case.css";
 
 const gabarito = Gabarito({ subsets: ["latin", "latin-ext"], variable: "--font-gabarito" });
-const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-hanken" });
 const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 
 const description =
@@ -42,7 +41,7 @@ const personJson = JSON.stringify(person).replaceAll("<", "\\u003c");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${gabarito.variable} ${hanken.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${gabarito.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}

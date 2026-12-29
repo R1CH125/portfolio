@@ -3,14 +3,19 @@
   --tomato: #C93519; --tomato-lit: #EC4B2F; --cobalt: #3355DC; --cobalt-dark: #2039A6; --marigold: #FFC24A; --leaf: #126A3F;
   /* Text on --ground: ink 10.2, soft 5.7, leaf 5.0, cobalt 4.6. Tomato is 3.95 there: large text only, or white text on it (5.0). */
   --ring: var(--cobalt);
-  --head: var(--font-gabarito), "Trebuchet MS", sans-serif;
-  --body: var(--font-hanken), system-ui, sans-serif;
+  --type: var(--font-gabarito), "Trebuchet MS", sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
+  /* Type sizes. The vw caps keep the longest words whole when text is set to 200%. */
+  --t-name: min(clamp(4rem, 8.4vw, 8rem), 20vw); --t-h2: min(clamp(2.4rem, 4.2vw, 3.75rem), 11vw); --t-h3: min(1.625rem, 8.5vw);
+  --t-lead: clamp(1.3125rem, 1.7vw, 1.5rem); --t-body: 1.125rem; --t-small: 1rem;
+  /* Space: between sections, between the parts of one, and between two columns. */
+  --s-section: clamp(6rem, 9vw, 8.5rem); --s-part: clamp(3rem, 5vw, 5rem); --s-col: clamp(2.5rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); overflow-x: clip; }
-h1, h2, h3 { overflow-wrap: break-word; font-family: var(--head); line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+body { background: var(--ground); color: var(--ink); font: 400 var(--t-body)/1.6 var(--type); overflow-x: clip; }
+h1, h2, h3 { overflow-wrap: break-word; font-family: var(--type); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
 a:hover { text-decoration-thickness: 3px; }
 img { display: block; max-width: 100%; height: auto; }
@@ -22,35 +27,35 @@ button { cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: var(--white); padding: .7rem 1rem; }
 .skip:focus { top: 1rem; }
-.wrap { width: min(1240px, 100% - 7.5rem); margin-inline: auto; }
+.wrap { width: min(1320px, 100% - 7.5rem); margin-inline: auto; }
 
 /* Keys: a moulded cap on a solid base. Pressing one closes the gap. */
-.key { display: inline-block; font: 700 1.0625rem/1 var(--head); padding: .85rem 1.25rem .9rem; border: 0; border-radius: 9px; background: var(--cobalt); color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--cobalt-dark); transition: transform .09s, box-shadow .09s; }
+.key { display: inline-block; font: 700 var(--t-body)/1 var(--type); padding: .95rem 1.45rem 1rem; border: 0; border-radius: 12px; background: var(--cobalt); color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--cobalt-dark); transition: transform .09s, box-shadow .09s; }
 .key:hover { background: #2C4BCB; }
 .key:active { transform: translateY(5px); box-shadow: 0 0 0 var(--cobalt-dark); }
-.key-big { background: var(--tomato); box-shadow: 0 6px 0 #9C2612; font-size: 1.1875rem; padding: 1rem 1.4rem 1.05rem; }
+.key-big { background: var(--tomato); box-shadow: 0 6px 0 #9C2612; font-size: 1.25rem; padding: 1.05rem 1.6rem 1.1rem; }
 .key-big:hover { background: #BA2F15; }
 .key-big:active { transform: translateY(6px); box-shadow: 0 0 0 #9C2612; }
 .plain { background: none; border: 0; padding: .6rem 0; font-weight: 600; text-decoration: underline 2px; text-underline-offset: .22em; text-align: left; }
 .plain:hover { text-decoration-thickness: 3px; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.9rem; }
 .links a { font-weight: 600; padding-block: .3rem; }
-.links a.key { padding: .85rem 1.25rem .9rem; font-weight: 700; }
+.links a.key { padding: .95rem 1.45rem 1rem; font-weight: 700; }
 
 /* Small moulded choices, built on radio inputs: <label class="pick"><input type="radio"><span>Text</span></label> */
 fieldset { border: 0; padding: 0; min-width: 0; }
-legend { padding: 0; font-size: .9375rem; font-weight: 600; color: var(--soft); margin-bottom: .3rem; }
-.pick { position: relative; display: inline-block; margin: 0 .45rem .5rem 0; vertical-align: top; }
+legend { padding: 0; font-size: var(--t-small); font-weight: 500; color: var(--soft); margin-bottom: .55rem; }
+.pick { position: relative; display: inline-block; margin: 0 .55rem .7rem 0; vertical-align: top; }
 .pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-.pick span { display: block; font: 600 .9375rem/1 var(--head); padding: .55rem .7rem .6rem; border-radius: 7px; background: #F3DEDC; box-shadow: 0 3px 0 #CFA3A4; transition: transform .08s, box-shadow .08s; }
+.pick span { display: block; font: 600 var(--t-small)/1 var(--type); padding: .65rem .9rem .7rem; border-radius: 10px; background: #F3DEDC; box-shadow: 0 3px 0 #CFA3A4; transition: transform .08s, box-shadow .08s; }
 .pick:hover span { background: #EFD3D1; }
 .pick input:checked + span { background: var(--ink); color: #fff; transform: translateY(3px); box-shadow: none; }
 .pick input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
 
 /* A white bench that every tool on the site sits on. */
-.bench { background: var(--white); border-radius: 14px; padding: 1.4rem 1.5rem 1.5rem; box-shadow: 0 9px 0 #C98F92; }
-.note { font-size: .9375rem; line-height: 1.45; color: var(--soft); }
-.big { font: 600 1.4375rem/1.25 var(--head); }
+.bench { background: var(--white); border-radius: 20px; padding: clamp(1.75rem, 2.6vw, 2.5rem); box-shadow: 0 9px 0 #C98F92; }
+.note { font-size: var(--t-small); line-height: 1.55; color: var(--soft); }
+.big { font: 500 var(--t-lead)/1.4 var(--type); text-wrap: pretty; }
 
 /* Screens stand on the page as solid blocks, lit from the left like the machine. */
 .slab { position: relative; --d: 26px; margin-right: var(--d); }
@@ -59,14 +64,15 @@ legend { padding: 0; font-size: .9375rem; font-weight: 600; color: var(--soft); 
 .slab::after { content: ""; position: absolute; left: 100%; width: var(--d); top: calc(var(--d) / -2); bottom: 0; background: var(--dark); clip-path: polygon(0 calc(var(--d) / 2), 100% 0, 100% calc(100% - var(--d) / 2), 0 100%); }
 .slab-tomato { --lit: #FF7A5E; --dark: #B9301A; } .slab-cobalt { --lit: #5B7BF2; --dark: #2039A6; } .slab-marigold { --lit: #FFC24A; --dark: #C97B0B; }
 
-main h2, footer h2 { font-weight: 800; font-size: min(clamp(2.3rem, 4.4vw, 3.6rem), 11.5vw); letter-spacing: -.03em; }
+main h2, footer h2 { font-weight: 800; font-size: var(--t-h2); letter-spacing: -.02em; }
+main h3 { font-size: var(--t-h3); font-weight: 700; }
 
 @media (max-width: 74.9375rem) { .wrap { width: calc(100% - 4rem); } }
 @media (max-width: 47.5rem) {
   .wrap { width: calc(100% - 2.5rem); }
-  .pick span { padding: .72rem .7rem .76rem; }
+  .pick span { padding: .72rem .8rem .76rem; }
   .slab { --d: 14px; }
-  .bench { padding: 1.1rem 1rem 1.2rem; }
+  .bench { padding: 1.4rem 1.2rem 1.5rem; border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
@@ -75,7 +81,7 @@ main h2, footer h2 { font-weight: 800; font-size: min(clamp(2.3rem, 4.4vw, 3.6re
   .pick input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }
 /* Folded on narrow screens, open on wide ones and on paper. Browsers without ::details-content keep the fold everywhere. */
-.more > summary { width: fit-content; padding-block: .6rem; font: 700 1.0625rem/1.3 var(--head); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
+.more > summary { width: fit-content; padding-block: .6rem; font: 600 var(--t-body)/1.3 var(--type); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
 .more[open] > summary { margin-bottom: 1rem; }
 @supports selector(::details-content) {
   @media (width > 56.25rem), print { .more > summary { display: none; } .more::details-content { content-visibility: visible; } }

@@ -44,6 +44,6 @@ The code can be a visitor's own, so it never goes to `eval`. `lib/line/` has a p
 ## Changing things
 
 - **Resume:** replace `public/richard-pham-resume.pdf`. The site is public, so leave the phone number out, including in hidden text. Keep it in step with "What teammates built" on the CheckInn page.
-- **Link preview:** `app/opengraph-image.tsx` draws it from `lib/scene.ts`. Its fonts, Gabarito and Hanken Grotesk, are in `assets/` under the SIL Open Font License.
+- **Link preview:** `app/opengraph-image.tsx` draws it from `lib/scene.ts`. Its font, Gabarito, is in `assets/` under the SIL Open Font License.
 - **Icon:** edit `app/icon.svg`, then export `app/favicon.ico` from it at 16, 32 and 48 pixels.
 - **Address:** canonical links, the sitemap and the preview use `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets. Without it they point to localhost.
