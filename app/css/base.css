@@ -12,7 +12,8 @@
   --s-section: clamp(6rem, 9vw, 8.5rem); --s-part: clamp(3rem, 5vw, 5rem); --s-col: clamp(2.5rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scrollbar-width: none; -webkit-text-size-adjust: 100%; }
+html::-webkit-scrollbar { display: none; }
 body { background: var(--ground); color: var(--ink); font: 400 var(--t-body)/1.6 var(--type); overflow-x: clip; }
 h1, h2, h3 { overflow-wrap: break-word; font-family: var(--type); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 p { text-wrap: pretty; }

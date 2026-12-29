@@ -1,6 +1,6 @@
 # Richard Pham's portfolio
 
-A toy factory line that ships software. Next.js 16, React 19 and TypeScript, with no other runtime dependencies.
+A toy factory line that ships software. Next.js 16, React 19 and TypeScript, plus Lenis for smooth wheel scrolling.
 
 Needs Node 22.18 or newer, because the tests run TypeScript directly.
 

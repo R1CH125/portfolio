@@ -31,6 +31,6 @@ The shaft is CSS because its length depends on the text. The parts bolted to it 
 - The factory drops into place once as the page opens, and Experience crates ride in on scroll. Everything else waits for someone to act, and drawing loops stop when nothing is moving.
 - Lifts on buttons are for a mouse only, so nothing stays raised after a tap.
 - With reduced motion, `alive.css` does not apply, results appear at once and the lift's crate stays at the first stop.
-- Nothing takes over the wheel or page scroll.
+- The page glides after the mouse wheel (`SmoothScroll.tsx`) and always goes exactly as far as the wheel asked. Nothing pins or redirects the scroll. Touch and the keyboard scroll as the browser does. The page scroll bar is hidden, but code that runs wide keeps its own.
 - Toys work by mouse, touch and keyboard, and say their result to screen readers.
 - Pages hold from 320 to 1920 pixels wide, and from 360 with text at 200%.

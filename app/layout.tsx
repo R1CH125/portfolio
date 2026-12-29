@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Gabarito, Spline_Sans_Mono } from "next/font/google";
 import { links } from "@/lib/links";
 import { siteUrl } from "@/lib/site";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./css/base.css";
 import "./css/site.css";
 import "./css/line.css";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <SmoothScroll />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson }} />
       </body>
     </html>
