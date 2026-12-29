@@ -16,7 +16,7 @@ export function CheckInn() {
           <p>I was tech lead and full-stack developer on InnSight, a group of SJSU students, from August to December 2026.</p>
           <p className="links">
             <a className="key" href={links.checkInn}>Open CheckInn</a>
-            <Link href="/work/checkinn">How CheckInn was built</Link>
+            <Link className="cap" href="/work/checkinn">How CheckInn was built</Link>
           </p>
         </div>
       </div>

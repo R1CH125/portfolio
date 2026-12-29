@@ -1,10 +1,8 @@
 /* Header on project pages and the lost page. */
-.site-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 1.1rem; font: 600 var(--t-body)/1 var(--type); }
-.site-top a { display: inline-block; padding-block: .85rem; text-decoration: none; }
-.site-top a:hover { text-decoration: underline 3px; }
-.site-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
-.site-top nav { display: flex; flex-wrap: wrap; gap: 0 2.25rem; }
-@media (max-width: 760px) { .site-top { padding-top: .5rem; font-size: 1rem; } .site-top nav { gap: 0 1.1rem; } }
+.site-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.4rem; font: 600 var(--t-body)/1 var(--type); }
+.site-name { font-size: 1.375rem; font-weight: 800; letter-spacing: -.01em; }
+.site-top nav { display: flex; flex-wrap: wrap; gap: .8rem .7rem; }
+@media (max-width: 760px) { .site-top { padding-top: 1rem; } .site-top nav { gap: .8rem .5rem; } .site-top nav .cap { padding-inline: .7rem; font-size: .9375rem; } }
 
 .lost { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 3rem; align-items: center; padding-block: 2rem 5rem; }
 .lost h1 { font: 800 clamp(min(3.4rem, 17vw), 7vw, 6.4rem)/1 var(--type); letter-spacing: -.025em; white-space: normal; margin-left: -.04em; }

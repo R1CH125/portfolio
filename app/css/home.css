@@ -25,7 +25,6 @@
 .early h3 { font-weight: 800; font-size: min(clamp(1.9rem, 2.9vw, 2.6rem), 11vw); letter-spacing: -.015em; }
 .early-when { font-weight: 600; margin-top: .8rem; }
 .early-with { font-size: var(--t-small); margin-top: 1rem; }
-.early article a { display: inline-block; font-weight: 600; padding-block: .3rem; }
 .early-built { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-part) var(--s-col); align-items: center; margin-top: var(--s-part); }
 .early-built p:not(.early-when, .early-with, li p) { margin-top: 1.1rem; } .early-built > div > a { margin-top: 1.1rem; }
 .early-built .more { grid-column: 1 / -1; } .early-built .early-flow { --count: 4; }
@@ -68,7 +67,7 @@
 .contact { margin-top: calc(var(--s-section) + 1rem); background: var(--ink); color: #FBE9E7; padding-block: calc(var(--s-section) * .85); }
 .contact .wrap { position: relative; } .contact h2 { max-width: 15em; }
 .contact-text { max-width: 36rem; margin-top: 1.5rem; }
-.contact-mail { display: inline-block; font: 800 clamp(1.4rem, 5.4vw, 4.4rem)/1.15 var(--type); letter-spacing: -.02em; margin-top: 3rem; color: var(--marigold); }
+.contact-mail { --cap: var(--marigold); --cap-base: #C97B0B; --cap-hot: #FFD170; font: 800 clamp(1.2rem, 5vw, 4rem)/1.15 var(--type); letter-spacing: -.02em; margin-top: 3rem; padding: .32em .55em .38em; border-radius: .32em; box-shadow: 0 8px 0 var(--cap-base); }
 .contact-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 2rem; font-weight: 600; }
 .contact .links { margin-top: 2.2rem; }
 .contact-crate { position: absolute; right: -1rem; top: -9.6rem; width: 25rem; pointer-events: none; }

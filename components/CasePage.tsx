@@ -42,7 +42,7 @@ export function CasePage({ title, summary, facts, actions, image, imageAlt, slab
           <Lift paint={slab} />
           {children}
         </div>
-        <p className="wrap case-next"><Link href={next.href}>Next, {next.name}</Link></p>
+        <p className="wrap case-next"><Link className="cap" href={next.href}>Next, {next.name}</Link></p>
       </main>
       <Contact />
     </>

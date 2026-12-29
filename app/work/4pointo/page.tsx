@@ -23,7 +23,7 @@ export default function FourPointOPage() {
         ["Status", "Live to try as a guest, ahead of its public launch"],
         ["Built with", "Next.js 16, React 19, TypeScript, Supabase, PostgreSQL, Tailwind 4, Vitest, Playwright, Vercel"],
       ]}
-      actions={<><a className="key" href={links.fourPointO}>Open 4pointO</a><a href={links.fourPointOSource}>See the code</a></>}
+      actions={<><a className="key" href={links.fourPointO}>Open 4pointO</a><a className="cap" href={links.fourPointOSource}>See the code</a></>}
       image={desktop}
       imageAlt="4pointO on a laptop, showing the next class, assignments and calendar"
       slab="tomato"
@@ -38,7 +38,7 @@ export default function FourPointOPage() {
         <p>Students can drop in a picture of their Canvas grades. The text is read on their own device, so the picture is never uploaded.</p>
         <p>Making sense of the text was harder than recognizing it. &ldquo;Total 93.2%&rdquo; looks like a course called TOTAL 93, &ldquo;Physics A&rdquo; ends in what looks like a grade, and the Canvas phone app puts the grade on the next line. So the parser looks for a class name first, and trusts a lone letter only in its own column or on its own line.</p>
         <p className="fpo-cost">The cost: text read from a picture loses its columns, so some real letter grades are skipped. I chose that because a student can add a missing class, but may never notice a wrong GPA.</p>
-        <p><Link href="/#4pointo">Try the grade sorter on the home page</Link></p>
+        <p><Link className="cap" href="/#4pointo">Try the grade sorter on the home page</Link></p>
       </Stop>
 
       <Stop station="ship" title="Open offline, but keep no grades">

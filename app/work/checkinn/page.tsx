@@ -48,7 +48,8 @@ export default function CheckInnPage() {
       next={{ href: "/work/4pointo", name: "4pointO" }}
     >
       <Stop station="plan" title="Two checkouts at the same moment">
-        <p>A guest shouldn’t hold two hotels for the same night. Checking before payment isn’t enough, because two open tabs can both pass the check and then both pay. <Link href="/#booking-bench">Try it with and without the lock</Link>.</p>
+        <p>A guest shouldn’t hold two hotels for the same night. Checking before payment isn’t enough, because two open tabs can both pass the check and then both pay.</p>
+        <p><Link className="cap" href="/#booking-bench">Try it with and without the lock</Link></p>
         <h3>Why not an exclusion constraint?</h3>
         <p>Postgres can reject overlapping ranges by itself, and that was the obvious tool. But the rule spans three tables (bookings, checkouts and date changes), and a constraint covers one. A plain one would also have failed on old overlapping rows.</p>
         <p>The cost of my choice is that every write has to pass through the check, so triggers run it on every reservation, whichever part of the app created it.</p>

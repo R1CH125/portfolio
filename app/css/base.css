@@ -12,13 +12,12 @@
   --s-section: clamp(6rem, 9vw, 8.5rem); --s-part: clamp(3rem, 5vw, 5rem); --s-col: clamp(2.5rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scrollbar-width: none; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scrollbar-width: none; -webkit-text-size-adjust: 100%; touch-action: manipulation; /* quick taps on the toys must not zoom the page, pinching still does */ }
 html::-webkit-scrollbar { display: none; }
 body { background: var(--ground); color: var(--ink); font: 400 var(--t-body)/1.6 var(--type); overflow-x: clip; }
 h1, h2, h3 { overflow-wrap: break-word; font-family: var(--type); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 p { text-wrap: pretty; }
-a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
-a:hover { text-decoration-thickness: 3px; }
+a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -37,11 +36,7 @@ button { cursor: pointer; }
 .key-big { background: var(--tomato); box-shadow: 0 6px 0 #9C2612; font-size: 1.25rem; padding: 1.05rem 1.6rem 1.1rem; }
 .key-big:hover { background: #BA2F15; }
 .key-big:active { transform: translateY(6px); box-shadow: 0 0 0 #9C2612; }
-.plain { background: none; border: 0; padding: .6rem 0; font-weight: 600; text-decoration: underline 2px; text-underline-offset: .22em; text-align: left; }
-.plain:hover { text-decoration-thickness: 3px; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.9rem; }
-.links a { font-weight: 600; padding-block: .3rem; }
-.links a.key { padding: .95rem 1.45rem 1rem; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem .9rem; }
 
 /* Small moulded choices, built on radio inputs: <label class="pick"><input type="radio"><span>Text</span></label> */
 fieldset { border: 0; padding: 0; min-width: 0; }
@@ -78,12 +73,11 @@ main h3 { font-size: var(--t-h3); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) {
   :root { --ring: Highlight; }
-  .key, .bench, .pick span { border: 1px solid; }
+  .key, .cap, .bench, .pick span { border: 1px solid; }
   .pick input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }
 /* Folded on narrow screens, open on wide ones and on paper. Browsers without ::details-content keep the fold everywhere. */
-.more > summary { width: fit-content; padding-block: .6rem; font: 600 var(--t-body)/1.3 var(--type); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
-.more[open] > summary { margin-bottom: 1rem; }
+.more[open] > summary { margin-bottom: 1.5rem; }
 @supports selector(::details-content) {
   @media (width > 56.25rem), print { .more > summary { display: none; } .more::details-content { content-visibility: visible; } }
 }
@@ -98,7 +92,7 @@ main h3 { font-size: var(--t-h3); font-weight: 700; }
   .early-blue svg :is(polygon, path, ellipse, circle, rect) { fill: #fff !important; stroke: #000 !important; } .early-login text { fill: #000 !important; } .early-login .is-tip { fill: #000 !important; }
   .skill-list fieldset, .contact-crate, .bk, .rf { display: none !important; } .skill-study { box-shadow: none !important; padding-inline: 0; } .skill-group li { background: none !important; box-shadow: none !important; border-color: transparent !important; }
   .bench { box-shadow: none; border: 1px solid #999; }
-  .key { background: none; color: inherit; box-shadow: none; padding: 0; text-decoration: underline; }
+  .key, .cap { background: none !important; color: inherit; box-shadow: none; padding: 0; text-decoration: underline; }
   main a[href^="http"]::after, footer a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: .85em; }
   h2, h3 { break-after: avoid; } img, figure, .bench { break-inside: avoid; }
 }

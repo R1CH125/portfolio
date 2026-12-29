@@ -1,0 +1,24 @@
+/* Caps: the smaller buttons. Every link and every quiet action is one. A surface sets the colours through --cap. */
+:root { --cap: var(--white); --cap-base: #CFA3A4; --cap-hot: var(--marigold); --cap-hot-base: #C97B0B; }
+.bench, .line-console { --cap: var(--marigold); --cap-base: #C97B0B; --cap-hot: #FFD170; }
+.early-blue { --cap-base: #8DA2F0; } .contact { --cap-base: #A5B8B0; }
+
+.cap { position: relative; display: inline-block; max-width: 100%; padding: .7rem .95rem .75rem; border: 0; border-radius: 10px; background: var(--cap); color: var(--ink); box-shadow: 0 4px 0 var(--cap-base); font: 600 var(--t-small)/1.15 var(--type); text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; }
+.cap:active { transform: translateY(4px); box-shadow: 0 0 0 var(--cap-base); }
+.cap[aria-disabled="true"] { background: #EAD3D1; color: #5B4C4A; box-shadow: none; transform: translateY(4px); cursor: default; }
+@media (hover: hover) { .cap:not([aria-disabled="true"]):hover { --cap: var(--cap-hot); --cap-base: var(--cap-hot-base); } }
+.key { position: relative; }
+
+/* Beside a main button they share its height. */
+.links .cap, .line-run .cap { padding: .95rem 1.2rem 1rem; font-size: var(--t-body); line-height: 1; border-radius: 12px; }
+/* A word in a sentence. */
+.cap-word { padding: .1em .5em .16em; border-radius: 8px; box-shadow: 0 3px 0 var(--cap-base); font: inherit; font-weight: 700; line-height: 1.3; }
+/* Something that opens: its arrow turns down. */
+summary.cap { width: fit-content; list-style: none; padding-left: 2.2rem; }
+summary.cap::-webkit-details-marker { display: none; }
+summary.cap::before { content: ""; position: absolute; left: .95rem; top: calc(50% - .4rem); border: solid transparent; border-width: .4rem 0 .4rem .6rem; border-left-color: currentColor; transition: transform .2s; }
+[open] > summary.cap::before { transform: rotate(90deg); }
+
+/* iPhones and iPads zoom into any field with text under 16 pixels. */
+@media (pointer: coarse) { .line .line-box input, .line .line-box textarea, .line .line-mark { font-size: 1rem; } }
+@media print { .cap { box-shadow: none; padding: 0; text-decoration: underline; } }

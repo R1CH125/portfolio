@@ -31,7 +31,7 @@
 .stop-text figcaption { margin-top: 1rem; }
 .code { background: var(--ink); color: #FBE9E7; border-radius: 16px; } .code pre { overflow-x: auto; padding: 1.7rem 1.8rem; font: 400 .9375rem/1.75 var(--mono); } .code code { font: inherit; } .stop-text .code figcaption { margin: 0; padding: 0 1.8rem 1.6rem; font-size: var(--t-small); color: #E9CFCC; }
 /* The last thing on the page stands beside the pad where the crate lands. */
-.case-next { position: relative; margin-top: calc(-52 * var(--k)); padding: 0 0 7rem calc(314 * var(--k) + 2.5rem); } .case-next a { display: inline-block; font: 800 clamp(min(2rem, 8.5vw), 5vw, 4rem)/1.1 var(--type); letter-spacing: -.02em; }
+.case-next { position: relative; margin-top: calc(-52 * var(--k)); padding: 0 0 7rem calc(314 * var(--k) + 2.5rem); } .case-next a { --cap: var(--marigold); --cap-base: #C97B0B; --cap-hot: #FFD170; padding: .32em .6em .38em; border-radius: .32em; box-shadow: 0 8px 0 var(--cap-base); font: 800 clamp(min(2rem, 8.5vw), 5vw, 4rem)/1.1 var(--type); letter-spacing: -.02em; }
 @media (max-width: 74.9375rem) { .stops, .case-next { --k: .7px; } }
 @media (max-width: 56.25rem) {
   .case-top { padding-top: 1.6rem; } .case-intro { grid-template-columns: minmax(0, 1fr); }

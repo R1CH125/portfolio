@@ -33,7 +33,7 @@ export function ContactMail() {
 
   return (
     <>
-      <a className="contact-mail" href={`mailto:${links.email}`}>{links.email}</a>
+      <a className="cap contact-mail" href={`mailto:${links.email}`}>{links.email}</a>
       <div className="contact-copy">
         <button type="button" className="key" onClick={copy}>Copy email</button>
         <span role="status">{status === "copied" ? "Copied" : status === "failed" ? "Couldn’t copy. Select the address above." : ""}</span>

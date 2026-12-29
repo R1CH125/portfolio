@@ -17,8 +17,8 @@ export function FourPointO() {
           <p>I&rsquo;m the project manager and a developer on a team of 7 student developers. It&rsquo;s live to try as a guest, ahead of its public launch.</p>
           <p className="links">
             <a className="key" href={links.fourPointO}>Open 4pointO</a>
-            <Link href="/work/4pointo">How 4pointO was built</Link>
-            <a href={links.fourPointOSource}>See the code</a>
+            <Link className="cap" href="/work/4pointo">How 4pointO was built</Link>
+            <a className="cap" href={links.fourPointOSource}>See the code</a>
           </p>
         </div>
       </div>

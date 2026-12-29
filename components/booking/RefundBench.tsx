@@ -80,7 +80,7 @@ export function RefundBench() {
             </tbody>
           </table>
           <p className="rf-says" role="status">{message}</p>
-          <button type="button" className="plain" onClick={() => restart(answered)}>Start over</button>
+          <button type="button" className="cap" onClick={() => restart(answered)}>Start over</button>
         </div>
       </div>
     </section>

@@ -36,7 +36,7 @@ export function EarlierProjects() {
             <p className="early-when">Co-developer, February to March 2026</p>
             <p>An early-warning prototype from the NVIDIA Hackathon at SJSU. It turns social, news and environmental signals into crisis scores.</p>
             <p className="early-with">Python, Flask, NVIDIA Nemotron</p>
-            <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent">Global Crisis Signal Agent on GitHub</a>
+            <a className="cap" href="https://github.com/R1CH125/GlobalCrisisSignalAgent">Global Crisis Signal Agent on GitHub</a>
           </div>
           <div className="slab slab-marigold">
             <Image src={crisisMap} alt="Map with crisis scores for Haiti, Sudan, Northern Kenya and Bangladesh" sizes="(max-width: 900px) 92vw, 700px" />
@@ -55,8 +55,8 @@ export function EarlierProjects() {
                 <p>Ranks emergency messages by urgency so dispatchers see the worst first. I designed the message flow, how the models plug in, and the contract between frontend and backend.</p>
                 <p className="early-with">Designed for FastAPI, React, RoBERTa, scikit-learn</p>
                 <p className="links">
-                  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio">RapidRelief design on GitHub</a>
-                  <a href={rapidRelief.src}>Original diagram<span className="sr"> of RapidRelief, full size</span></a>
+                  <a className="cap" href="https://github.com/R1CH125/rapidrelief-architecture-portfolio">RapidRelief design on GitHub</a>
+                  <a className="cap" href={rapidRelief.src}>Original diagram<span className="sr"> of RapidRelief, full size</span></a>
                 </p>
               </div>
             </div>
@@ -69,8 +69,8 @@ export function EarlierProjects() {
               <p>End-to-end encrypted messaging. I designed the three-server layout, message routing, key management, and the login and MFA flows.</p>
               <p className="early-with">Designed for Python, Flask, Docker, ECC, AES-256</p>
               <p className="links">
-                <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio">ThreadSafe design on GitHub</a>
-                <a href={threadSafe.src}>Original diagram<span className="sr"> of the ThreadSafe login, full size</span></a>
+                <a className="cap" href="https://github.com/R1CH125/threadsafe-architecture-portfolio">ThreadSafe design on GitHub</a>
+                <a className="cap" href={threadSafe.src}>Original diagram<span className="sr"> of the ThreadSafe login, full size</span></a>
               </p>
             </div>
             <More title="See the login, step by step">

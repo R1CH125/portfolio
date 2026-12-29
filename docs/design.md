@@ -25,6 +25,14 @@ The sections are stops on one lift. The crate and the belt it rides on are `posi
 
 The shaft is CSS because its length depends on the text. The parts bolted to it are SVG from `lib/scene.ts`. Both use the same units, scaled by `--k` in `case.css`.
 
+## Buttons
+
+Everything that can be clicked is a moulded button that lifts under the mouse and sinks when pressed. Nothing clickable is underlined text.
+
+- `.key` is the main action of a place, and `.key-big` is the one red button of a toy.
+- `.cap` is everything else (`caps.css`): white on the page, marigold on white benches. `.cap-word` is the same button inside a sentence.
+- `.pick` is a choice, and stays down while it is chosen.
+
 ## Motion and access
 
 - Things react to the pointer by doing their own job: machines work, belts roll, crates lift, screens come forward. The page styles are in `alive.css` and the factory is in `machine.ts` (`tryOut`, `hop`, `coast`).

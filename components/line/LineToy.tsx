@@ -203,12 +203,12 @@ export function LineToy() {
           <button className="key key-big" ref={go} type="button" onClick={(e) => press(e.timeStamp)}>
             {running ? "Skip to the result" : face.kind === "result" ? "Send it again" : "Send it down the line"}
           </button>
-          <button className="plain" type="button" aria-expanded={open} aria-controls={`${ids}box`} onClick={() => setOpen(!open)}>{open ? "Close the box" : "Open the box"}</button>
+          <button className="cap" type="button" aria-expanded={open} aria-controls={`${ids}box`} onClick={() => setOpen(!open)}>{open ? "Close the box" : "Open the box"}</button>
         </div>
         {!isUsual(lineup) && !running && (
           <p className="line-shelf">
-            {out.map(({ id }) => <button className="plain" type="button" key={id} onClick={() => setOut(id, false)}>Put {nameOf(id).toLowerCase()} back</button>)}
-            {(out.length !== 1 || !isUsual(lineup.map((s) => ({ ...s, out: false })))) && <button className="plain" type="button" onClick={() => { arrange(USUAL); say("The usual line is back."); }}>Restore the usual line</button>}
+            {out.map(({ id }) => <button className="cap" type="button" key={id} onClick={() => setOut(id, false)}>Put {nameOf(id).toLowerCase()} back</button>)}
+            {(out.length !== 1 || !isUsual(lineup.map((s) => ({ ...s, out: false })))) && <button className="cap" type="button" onClick={() => { arrange(USUAL); say("The usual line is back."); }}>Restore the usual line</button>}
           </p>
         )}
         <p className="sr" role="status">{said}</p>

@@ -5,13 +5,13 @@ import { links } from "@/lib/links";
 export function SiteHeader() {
   return (
     <header className="wrap site-top">
-      <Link className="site-name" href="/">Richard Pham</Link>
+      <Link className="cap site-name" href="/">Richard Pham</Link>
       <nav aria-label="Main">
-        <Link href="/#work">Work</Link>
-        <Link href="/#experience">Experience</Link>
-        <Link href="/#skills">Skills</Link>
-        <Link href="/#contact">Contact</Link>
-        <a href={links.resume}>Resume</a>
+        <Link className="cap" href="/#work">Work</Link>
+        <Link className="cap" href="/#experience">Experience</Link>
+        <Link className="cap" href="/#skills">Skills</Link>
+        <Link className="cap" href="/#contact">Contact</Link>
+        <a className="cap" href={links.resume}>Resume</a>
       </nav>
     </header>
   );

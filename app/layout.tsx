@@ -4,6 +4,7 @@ import { links } from "@/lib/links";
 import { siteUrl } from "@/lib/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./css/base.css";
+import "./css/caps.css";
 import "./css/site.css";
 import "./css/line.css";
 import "./css/home.css";

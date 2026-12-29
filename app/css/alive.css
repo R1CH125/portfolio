@@ -30,9 +30,14 @@
   @keyframes build { from { translate: 0 -900px; } 78% { translate: 0 0; animation-timing-function: ease-out; } 88% { translate: 0 -12px; animation-timing-function: ease-in; } }
 
   /* Links and small choices. Lifts are for a mouse: on a touch screen they would stay up after the tap. */
-  a, .plain { transition: text-underline-offset .18s, text-decoration-thickness .18s; }
+  .cap { transition: transform .3s var(--spring), box-shadow .2s, background .15s; }
   @media (hover: hover) {
-    a:not(.key):hover, .plain:hover { text-underline-offset: .32em; }
+    .cap:not([aria-disabled="true"]):hover { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 8px 0 var(--cap-base); }
+    .cap:nth-child(even):not([aria-disabled="true"]):hover { transform: translateY(-4px) rotate(1.5deg); }
+    .cap:not([aria-disabled="true"]):active { transform: translateY(4px); box-shadow: 0 0 0 var(--cap-base); transition-duration: .05s; }
+    .cap:nth-child(even):not([aria-disabled="true"]):active { transform: translateY(4px); }
+    /* The lifted button still counts the ground it rose from, so it never flickers under the pointer. */
+    .cap:hover::after, .key:hover::after { content: ""; position: absolute; inset: 0 0 -9px; }
     .key { transition: transform .16s, box-shadow .16s, background .16s; }
     .key:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--cobalt-dark); }
     .key-big:hover { box-shadow: 0 9px 0 #9C2612; }

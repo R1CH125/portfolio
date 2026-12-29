@@ -23,7 +23,7 @@ export function LostCrate() {
           ? <g className="lost-ride" onAnimationEnd={() => setPhase("fallen again")} dangerouslySetInnerHTML={{ __html: LOST.crate }} />
           : <g className={phase === "fallen again" ? "lost-landed" : undefined} dangerouslySetInnerHTML={{ __html: LOST.fallen }} />}
       </svg>
-      <button type="button" className="plain" aria-disabled={riding} onClick={putBack}>Put the crate back on the belt</button>
+      <button type="button" className="cap" aria-disabled={riding} onClick={putBack}>Put the crate back on the belt</button>
       <p role="status">{phase === "fallen again" && "It fell off again. That belt goes nowhere."}</p>
     </div>
   );

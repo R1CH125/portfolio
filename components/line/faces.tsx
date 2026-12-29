@@ -17,10 +17,10 @@ export function StationFace({ id, lineup, onMove, onOut, onDone }: StationProps)
         <div><dt>CheckInn</dt><dd>{checkInn}</dd></div>
       </dl>
       <p className="line-then">
-        {id !== "ship" && <button className="plain" type="button" onClick={onOut}>{out ? "Put it back" : "Take it off the line"}</button>}
-        {!out && <button className="plain" type="button" aria-disabled={slot === 0} onClick={() => { if (slot > 0) onMove(-1); }}>Move earlier</button>}
-        {!out && <button className="plain" type="button" aria-disabled={slot === lineup.length - 1} onClick={() => { if (slot < lineup.length - 1) onMove(1); }}>Move later</button>}
-        <button className="plain" type="button" onClick={onDone}>Done</button>
+        {id !== "ship" && <button className="cap" type="button" onClick={onOut}>{out ? "Put it back" : "Take it off the line"}</button>}
+        {!out && <button className="cap" type="button" aria-disabled={slot === 0} onClick={() => { if (slot > 0) onMove(-1); }}>Move earlier</button>}
+        {!out && <button className="cap" type="button" aria-disabled={slot === lineup.length - 1} onClick={() => { if (slot < lineup.length - 1) onMove(1); }}>Move later</button>}
+        <button className="cap" type="button" onClick={onDone}>Done</button>
       </p>
     </>
   );
@@ -53,10 +53,10 @@ export function ResultFace({ outcome, change, canRestore, onSend, onOpen, onRemo
         {!problem.screen && <SentCode change={change} bad={faultyLine(change, problem.line)} />}
         <p className="line-then">
           {fixed
-            ? <button className="plain" type="button" onClick={() => onSend(fixed)}>Fix and resend</button>
-            : <button className="plain" type="button" onClick={onOpen}>Fix it in the box</button>}
-          <button className="plain" type="button" onClick={() => onRemove(id)}>Resend without {STATIONS[id].name.toLowerCase()}</button>
-          <button className="plain" type="button" onClick={onBack}>Change the fault</button>
+            ? <button className="cap" type="button" onClick={() => onSend(fixed)}>Fix and resend</button>
+            : <button className="cap" type="button" onClick={onOpen}>Fix it in the box</button>}
+          <button className="cap" type="button" onClick={() => onRemove(id)}>Resend without {STATIONS[id].name.toLowerCase()}</button>
+          <button className="cap" type="button" onClick={onBack}>Change the fault</button>
         </p>
       </>
     );
@@ -70,8 +70,8 @@ export function ResultFace({ outcome, change, canRestore, onSend, onOpen, onRemo
       {!harm.length && <Working change={change} />}
       {late && <p>{STATIONS[late].name} would have caught it, but it stands after Ship.</p>}
       <p className="line-then">
-        {harm.length > 0 && canRestore && <button className="plain" type="button" onClick={onRestore}>Restore the line and resend</button>}
-        <button className="plain" type="button" onClick={onBack}>{harm.length ? "Change the fault" : "Hide a fault in it"}</button>
+        {harm.length > 0 && canRestore && <button className="cap" type="button" onClick={onRestore}>Restore the line and resend</button>}
+        <button className="cap" type="button" onClick={onBack}>{harm.length ? "Change the fault" : "Hide a fault in it"}</button>
       </p>
     </>
   );
