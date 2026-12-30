@@ -110,14 +110,6 @@ export function LineToy() {
     if (face.kind === "result") putIn(change, false);
   });
   const onRemove = useEffectEvent((id: StationId) => { setOut(id, true); if (face.kind !== "load") putIn(change, false); });
-  const onLoad = useEffectEvent((event: Event) => {
-    const id = event instanceof CustomEvent ? ITEM_IDS.find((known) => known === event.detail?.item) : undefined;
-    if (!id) return;
-    choose(id, "logic");
-    say(`${ITEMS[id].label} is on the line, with a fault hidden in it: ${ITEMS[id].names.logic}.`);
-    document.getElementById("top")?.scrollIntoView();
-    go.current?.focus({ preventScroll: true });
-  });
   const onLeave = useEffectEvent(() => { if (running || face.kind === "result") setFace({ kind: "load" }); });
 
   useEffect(() => {
@@ -127,9 +119,7 @@ export function LineToy() {
     });
     machine.current = toy;
     wake(toy);
-    const load = (event: Event) => onLoad(event);
-    addEventListener("line:load", load);
-    return () => { removeEventListener("line:load", load); machine.current = null; toy.destroy(); onLeave(); };
+    return () => { machine.current = null; toy.destroy(); onLeave(); };
   }, []);
 
   // A button that swaps the panel disappears with it, so the keyboard continues from the new panel.

@@ -70,8 +70,8 @@ export function BookingBench() {
   return (
     <section className="bench bk" id="booking-bench" aria-labelledby="bk-title">
       <div className="bk-head">
-        <h3 id="bk-title">One guest, two tabs, one press of Book</h3>
-        <p className="note">A model of the rule I wrote. The real one runs inside Postgres, as a transaction-scoped advisory lock on the guest’s account.</p>
+        <h3 id="bk-title">Two tabs, one guest, the same night</h3>
+        <p className="note">A model of the lock I wrote in Postgres.</p>
       </div>
 
       <div className="bk-tabs">

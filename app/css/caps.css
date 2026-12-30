@@ -11,8 +11,7 @@
 
 /* Beside a main button they share its height. */
 .links .cap, .line-run .cap { padding: .95rem 1.2rem 1rem; font-size: var(--t-body); line-height: 1; border-radius: 12px; }
-/* A word in a sentence. */
-.cap-word { padding: .1em .5em .16em; border-radius: 8px; box-shadow: 0 3px 0 var(--cap-base); font: inherit; font-weight: 700; line-height: 1.3; }
+@media (max-width: 47.5rem) { .head .links { gap: .9rem .6rem; } .head .links :is(.key, .cap) { padding-inline: .8rem; font-size: var(--t-small); } }
 /* Something that opens: its arrow turns down. */
 summary.cap { width: fit-content; list-style: none; padding-left: 2.2rem; }
 summary.cap::-webkit-details-marker { display: none; }

@@ -10,7 +10,7 @@ const crate = box(-70, -60, 0, 140, 120, 112, "tomato") + top(-8, -60, 112, '<pa
   + side(-70, -60, 92, '<path d="M24 26 38 8l14 18h-9v18H33V26zM68 26 82 8l14 18h-9v18H77V26z" fill="#7E1D0D"/>');
 
 /** The email address, and the crate it goes on. Copying the address stamps the crate. */
-export function ContactMail() {
+export function ContactMail({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<"" | "copied" | "failed">("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const cap = useRef<SVGGElement>(null);
@@ -34,8 +34,9 @@ export function ContactMail() {
   return (
     <>
       <a className="cap contact-mail" href={`mailto:${links.email}`}>{links.email}</a>
-      <div className="contact-copy">
+      <div className="links contact-copy">
         <button type="button" className="key" onClick={copy}>Copy email</button>
+        {children}
         <span role="status">{status === "copied" ? "Copied" : status === "failed" ? "Couldn’t copy. Select the address above." : ""}</span>
       </div>
       <svg className="contact-crate" viewBox="-134 -184 330 260" aria-hidden="true">

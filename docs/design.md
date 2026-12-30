@@ -11,12 +11,18 @@
 - CheckInn is a demo: Stripe is in test mode and no hotel is booked. RapidRelief and ThreadSafe are described as architecture and design.
 - No phone number on the site or in the resume file.
 
+## Words
+
+- A project gets its name, one sentence, one line on my part, and its buttons. What I built is a row of short labels (`.chips`), not a paragraph.
+- Explanations inside a toy stay folded until someone asks. Detail belongs on the project pages, at two short paragraphs a stop.
+- Labels are flat. Only things that can be clicked are raised.
+
 ## Look
 
 - **Objects** are isometric, with three flat tones and light from the left. In `lib/iso.ts`, `u` runs up the belt, `v` comes toward you and `z` is up. New objects are built from its boxes and rods, so they match.
 - **Colour:** pink ground `#F6D9D8`, pine ink `#12342B`, then solid tomato, cobalt, marigold and leaf. No gradients or soft shadows.
 - **Type:** Gabarito for everything, so the words match the lettering on the machines. Spline Sans Mono for code only. Sizes are the `--t-` values in `base.css`.
-- **Space:** sections, parts and columns use the `--s-` values in `base.css`, and columns split down the middle so the text keeps one edge down the page.
+- **Space:** sections, parts and columns use the `--s-` values in `base.css`, and everything, the factory included, starts from one left edge (`--edge`).
 - **Contrast on the ground:** ink 10.2, soft 5.7, leaf 5.0, cobalt 4.6. Tomato is 3.95, so it is for large text, or a background for white text (5.0). The focus ring is cobalt, and marigold on dark blocks (`--ring`).
 
 ## Project pages
@@ -30,7 +36,7 @@ The shaft is CSS because its length depends on the text. The parts bolted to it 
 Everything that can be clicked is a moulded button that lifts under the mouse and sinks when pressed. Nothing clickable is underlined text.
 
 - `.key` is the main action of a place, and `.key-big` is the one red button of a toy.
-- `.cap` is everything else (`caps.css`): white on the page, marigold on white benches. `.cap-word` is the same button inside a sentence.
+- `.cap` is everything else (`caps.css`): white on the page, marigold on white benches.
 - `.pick` is a choice, and stays down while it is chosen.
 
 ## Motion and access

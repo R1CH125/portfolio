@@ -5,21 +5,18 @@ const months = ["May", "June", "July", "August", "September", "October", "Novemb
 /** `from` counts from May 2026, and `months` includes the first and last month. */
 const jobs: Job[] = [
   { name: "4pointO", role: "Project manager and developer, Applied Software Engineering Club", dates: "August 2026 to now", paint: "tomato", from: 3, months: 6, ongoing: true,
-    text: "I run weekly sprints for our team of 7 student developers, and wrote 76 of the 116 pull requests merged by the end of December 2026." },
+    text: "I run weekly sprints, and wrote 76 of our first 116 merged pull requests." },
   { name: "CheckInn", role: "Tech lead and full-stack developer", dates: "August to December 2026", paint: "cobalt", from: 3, months: 5,
-    text: "I led a student team from the first idea to a live demo of hotel search and booking." },
+    text: "I led a student team from first idea to live demo." },
   { name: "Handshake AI Fellowship", role: "AI fellow", dates: "May to August 2026", paint: "marigold", from: 0, months: 4,
-    text: "I wrote adversarial prompts to expose weak reasoning and factual errors in AI models, and graded responses against structured criteria." },
+    text: "I wrote prompts that expose weak reasoning in AI models, and graded the answers." },
 ];
 
 export function Experience() {
   return (
     <section id="experience" className="exp" aria-labelledby="experience-title">
       <div className="wrap">
-        <div className="exp-top">
-          <h2 id="experience-title">Experience</h2>
-          <p>Each crate is as long as the work lasted. 4pointO and CheckInn overlapped from August to December 2026.</p>
-        </div>
+        <h2 id="experience-title">Experience</h2>
         <ol className="exp-lanes">
           {jobs.map((job) => (
             <li key={job.name} style={{ "--from": job.from, "--months": job.months } as React.CSSProperties}>

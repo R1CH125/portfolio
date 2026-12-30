@@ -15,7 +15,7 @@ export default function FourPointOPage() {
   return (
     <CasePage
       title="4pointO"
-      summary="A desktop in the browser that keeps an SJSU student’s classes, grades and due dates in one place."
+      summary="Classes, grades and due dates on one screen, for SJSU students."
       facts={[
         ["My role", "Project manager and developer"],
         ["Team", "7 student developers in SJSU’s Applied Software Engineering Club"],
@@ -29,33 +29,30 @@ export default function FourPointOPage() {
       slab="tomato"
       next={{ href: "/work/checkinn", name: "CheckInn" }}
     >
-      <Stop station="plan" title="One semester, three places">
-        <p>A semester is spread across Canvas, a syllabus PDF for every class, and a transcript. 4pointO brings them into widgets and apps on one screen, on a laptop or installed on a phone.</p>
-        <p>I plan the sprints. By the end of December 2026 the team had merged 116 pull requests, and I wrote 76 of them: the desktop shell, the installable app, the Canvas import, the reminders, the browser tests and more. Teammates built much of the rest, including the first widgets and the syllabus reader.</p>
+      <Stop station="plan" title="One semester, one screen">
+        <p>A semester is spread across Canvas, a syllabus for every class, and a transcript. 4pointO puts it all in one place.</p>
+        <p>I plan the sprints, and wrote 76 of our first 116 merged pull requests. Teammates built much of the rest, including the first widgets and the syllabus reader.</p>
       </Stop>
 
       <Stop station="types" title="Leave out a grade that isn’t clear" id="grades">
-        <p>Students can drop in a picture of their Canvas grades. The text is read on their own device, so the picture is never uploaded.</p>
-        <p>Making sense of the text was harder than recognizing it. &ldquo;Total 93.2%&rdquo; looks like a course called TOTAL 93, &ldquo;Physics A&rdquo; ends in what looks like a grade, and the Canvas phone app puts the grade on the next line. So the parser looks for a class name first, and trusts a lone letter only in its own column or on its own line.</p>
-        <p className="fpo-cost">The cost: text read from a picture loses its columns, so some real letter grades are skipped. I chose that because a student can add a missing class, but may never notice a wrong GPA.</p>
-        <p><Link className="cap" href="/#4pointo">Try the grade sorter on the home page</Link></p>
+        <p>Students can import grades from a picture, which never leaves their device. The hard part is reading it: &ldquo;Total 93.2%&rdquo; looks like a class, and &ldquo;Physics A&rdquo; looks like a grade.</p>
+        <p className="fpo-cost">So the parser skips anything unclear. A student can add a missing class, but may never notice a wrong GPA.</p>
+        <p><Link className="cap" href="/#grades-toy">Try the grade sorter</Link></p>
       </Stop>
 
       <Stop station="ship" title="Open offline, but keep no grades">
-        <p>An installed app should open without a connection, and the usual way is to save its pages on the device. These pages hold grades, and students share computers. So the app stores only its code, fonts, icons and one blank offline screen.</p>
-        <p className="fpo-cost">The cost: with no connection, a student sees the offline screen and not their classes.</p>
+        <p>Students share computers, so the installed app saves no grades on the device. The cost is that without a connection, they see an offline screen.</p>
         <figure className="fpo-phone">
           <div className="slab slab-marigold"><Image src={phone} alt="4pointO on a phone, with a tab bar at the bottom" sizes="224px" /></div>
-          <figcaption className="note">On a phone, windows become sheets and a tab bar.</figcaption>
         </figure>
       </Stop>
 
       <Stop station="write" title="Let the database guard the reminders">
-        <p>One switch turns on two messages: what&rsquo;s due tomorrow, at 7 PM, and what&rsquo;s due today, at 7 AM. Row-level security in Postgres lets each student read only their own reminder settings, even if a query in the app forgets to filter.</p>
+        <p>Row-level security in Postgres lets each student read only their own reminder settings, even if a query in the app forgets to filter.</p>
       </Stop>
 
       <Stop station="browser" title="Check every change on two screens">
-        <p>Every pull request runs lint, type checks, unit tests and more than 90 browser tests, on a laptop and a phone screen. One set scans each screen for accessibility problems. I wrote the browser tests and set up the checks.</p>
+        <p>Every pull request runs more than 90 browser tests, on a laptop and a phone screen. I wrote them and set up the checks.</p>
       </Stop>
     </CasePage>
   );

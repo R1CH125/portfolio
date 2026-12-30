@@ -1,5 +1,5 @@
 /** Where each skill was used, only as far as the project pages say so. "designs" means designed for, not coded. */
-const places = { fourpointo: "4pointO", checkinn: "CheckInn", crisis: "Global Crisis Signal Agent", designs: "My two system designs" };
+const places = { fourpointo: "4pointO", checkinn: "CheckInn", crisis: "Global Crisis Signal Agent", designs: "System designs" };
 type Place = keyof typeof places;
 type Skill = [name: string, ...usedIn: Place[]];
 
@@ -24,7 +24,7 @@ export function Skills() {
           {groups.map(([group, skills]) => (
             <div className="skill-group" key={group}>
               <h3>{group}</h3>
-              <ul>
+              <ul className="chips">
                 {skills.map(([name, ...usedIn]) => (
                   <li key={name} data-in={usedIn.join(" ")}>{name}{usedIn.length > 0 && <span className="sr"> (used in {usedIn.map((place) => places[place]).join(", ")})</span>}</li>
                 ))}
@@ -37,12 +37,7 @@ export function Skills() {
           <p className="big">B.S. in Software Engineering</p>
           <p>San José State University, expected May 2028</p>
           <h3>Certifications</h3>
-          <p>IBM SkillsBuild</p>
-          <ul>
-            <li>Foundations for Understanding AI</li>
-            <li>Getting Started with Artificial Intelligence</li>
-            <li>Cloud Computing Fundamentals</li>
-          </ul>
+          <p>Three from IBM SkillsBuild, in AI and cloud computing</p>
         </div>
       </div>
     </section>

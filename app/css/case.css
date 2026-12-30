@@ -5,7 +5,7 @@
 .case-intro .big { font-size: clamp(1.4rem, 1.9vw, 1.75rem); max-width: 34rem; }
 .case-intro .links { margin-top: 1.8rem; }
 .case-facts { display: grid; gap: .9rem; } .case-facts div { display: flex; flex-wrap: wrap; } .case-facts dd { flex: 1 1 min(13rem, 100%); min-width: 0; } .case-facts dt { flex: 0 0 6.5rem; font-weight: 700; }
-.case-shot { margin-top: var(--s-part); }
+.case-shot { margin-top: var(--s-part); max-width: 1320px; }
 
 /* The lift. --k is the size of one unit in lib/scene.ts. */
 .stops, .case-next { --k: .84px; }

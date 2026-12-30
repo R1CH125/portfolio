@@ -19,7 +19,7 @@ const toys = {
   screen: box(-22, -18, 0, 44, 36, 14, "pine") + bit(box(-40, -10, 14, 80, 20, 58, "rose") + front(-36, 10, 67, page), 0, "bit bit-lean"),
 };
 
-export type Step = { toy: keyof typeof toys; name: string; text: string };
+export type Step = { toy: keyof typeof toys; name: string; };
 
 export function Flow({ steps, label }: { steps: Step[]; label: string }) {
   return (
@@ -27,7 +27,7 @@ export function Flow({ steps, label }: { steps: Step[]; label: string }) {
       {steps.map((step) => (
         <li key={step.name}>
           <svg viewBox="-68 -106 136 152" aria-hidden="true" dangerouslySetInnerHTML={{ __html: toys[step.toy] }} />
-          <div><strong>{step.name}</strong><p>{step.text}</p></div>
+          <strong>{step.name}</strong>
         </li>
       ))}
     </ol>

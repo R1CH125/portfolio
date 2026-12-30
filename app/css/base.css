@@ -10,6 +10,8 @@
   --t-lead: clamp(1.3125rem, 1.7vw, 1.5rem); --t-body: 1.125rem; --t-small: 1rem;
   /* Space: between sections, between the parts of one, and between two columns. */
   --s-section: clamp(6rem, 9vw, 8.5rem); --s-part: clamp(3rem, 5vw, 5rem); --s-col: clamp(2.5rem, 5vw, 5rem);
+  /* The one left edge that everything on the site starts from, the factory included. */
+  --edge: max(clamp(2.5rem, 4.2vw, 5rem), (100vw - 1560px) / 2);
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scrollbar-width: none; -webkit-text-size-adjust: 100%; touch-action: manipulation; /* quick taps on the toys must not zoom the page, pinching still does */ }
@@ -27,7 +29,17 @@ button { cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: var(--white); padding: .7rem 1rem; }
 .skip:focus { top: 1rem; }
-.wrap { width: min(1320px, 100% - 7.5rem); margin-inline: auto; }
+.wrap { margin-inline: var(--edge); }
+
+/* A project's opening: its name, one sentence, one line on my part, and the buttons. */
+.head h2 { font-size: var(--t-name); line-height: 1; letter-spacing: -.03em; margin-left: -.04em; }
+.head .big { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.3; max-width: 27em; margin-top: 1.4rem; text-wrap: balance; }
+.head .big + p { margin-top: .7rem; color: var(--soft); font-weight: 500; }
+.head .links { margin-top: 1.8rem; } .head .note { margin-top: 1.2rem; }
+/* Labels are flat, so they never look like the raised buttons. */
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { font: 700 clamp(1.125rem, 1.5vw, 1.375rem)/1.1 var(--type); padding: .6rem .9rem .65rem; border-radius: 12px; background: #EFC8C7; }
+.built { margin-top: calc(var(--s-part) * .8); } .built .chips { margin-top: 1rem; }
 
 /* Keys: a moulded cap on a solid base. Pressing one closes the gap. */
 .key { display: inline-block; font: 700 var(--t-body)/1 var(--type); padding: .95rem 1.45rem 1rem; border: 0; border-radius: 12px; background: var(--cobalt); color: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--cobalt-dark); transition: transform .09s, box-shadow .09s; }
@@ -63,9 +75,9 @@ legend { padding: 0; font-size: var(--t-small); font-weight: 500; color: var(--s
 main h2, footer h2 { font-weight: 800; font-size: var(--t-h2); letter-spacing: -.02em; }
 main h3 { font-size: var(--t-h3); font-weight: 700; }
 
-@media (max-width: 74.9375rem) { .wrap { width: calc(100% - 4rem); } }
+@media (max-width: 61.9375rem) { :root { --edge: 2rem; } }
+@media (max-width: 47.9375rem) { :root { --edge: 1.25rem; } }
 @media (max-width: 47.5rem) {
-  .wrap { width: calc(100% - 2.5rem); }
   .pick span { padding: .72rem .8rem .76rem; }
   .slab { --d: 14px; }
   .bench { padding: 1.4rem 1.2rem 1.5rem; border-radius: 16px; }
@@ -86,7 +98,7 @@ main h3 { font-size: var(--t-h3); font-weight: 700; }
   :root { --ground: #fff; --white: #fff; }
   html { font-size: 10.5pt; } main *, footer * { color: #000 !important; }
   nav, button, .skip, .lift, .stop-station, .line-view, .line-console, .line-shelf, .sorter-stage, .sorter-bench, .more > summary { display: none !important; }
-  .wrap { width: 100%; }
+  .wrap { margin-inline: 0; }
   .early-blue, .contact, .skill-study, .exp-crate { background: none !important; padding-block: 1rem; margin-top: 1rem; }
   .early-blue svg :is(polygon, path, ellipse, circle, rect), .early-login text { stroke-width: 1; }
   .early-blue svg :is(polygon, path, ellipse, circle, rect) { fill: #fff !important; stroke: #000 !important; } .early-login text { fill: #000 !important; } .early-login .is-tip { fill: #000 !important; }

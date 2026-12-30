@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { More } from "@/components/More";
 import { gpa, guessGrades, sortGrades, type SortedLine } from "@/lib/grades";
 import { SorterMachine } from "./SorterMachine";
 import { EVERY, pressOf, runLength, toBlocks } from "./timeline";
@@ -83,13 +82,13 @@ export function GradeSorter() {
             <label className="pick" key={name}><input type="radio" name="grade-sample" checked={text === sample} onChange={() => { setText(sample); restart(); }} /><span>{name}</span></label>
           ))}
         </fieldset>
-        <label className="sorter-label" htmlFor="grade-text">Text from a grades page. Edit it.</label>
+        <label className="sorter-label" htmlFor="grade-text">Or type your own</label>
         <textarea id="grade-text" rows={6} maxLength={4000} wrap="off" spellCheck={false} autoCapitalize="off" autoComplete="off" value={text} onChange={(event) => edit(event.target.value)} />
         <label className="sorter-switch">
           <input type="checkbox" role="switch" checked={guessing} onChange={(event) => { setGuessing(event.target.checked); restart(); }} />
-          <span>Guess instead <small>(the wrong way)</small></span>
+          <span>Guess instead</span>
         </label>
-        <button className="key" type="button" onClick={restart}>Sort it again</button>
+        <button className="key" type="button" onClick={restart}>Sort again</button>
       </div>
 
       <div className="sorter-stage" ref={ref}>
@@ -97,21 +96,16 @@ export function GradeSorter() {
       </div>
 
       <div className="sorter-result" data-guessing={guessing || undefined}>
-        <More title={`Why ${kept.length} kept and ${left.length} left out`}>
+        <p className="sorter-gpa"><b className="sorter-number">{thisGpa}</b> <span>GPA, with {kept.length} kept and {left.length} left out{guessing && thisGpa !== rightGpa && <>. Clear grades alone give {rightGpa}</>}</span></p>
+        <details className="sorter-why">
+          <summary className="cap">See why</summary>
           <div className="sorter-lists">
             <section aria-label="Kept"><h4>Kept</h4>{kept.length ? list(kept) : <p className="note">Nothing. Add a line like “CS 146 Data Structures 91%”.</p>}</section>
             <section aria-label="Left out"><h4>Left out</h4>{left.length ? list(left) : <p className="note">Nothing.</p>}</section>
           </div>
-        </More>
-        <div className="sorter-gpa">
-          <h4>{guessing ? "GPA with guesses" : "GPA from this list"}</h4>
-          <p className="sorter-number">{thisGpa}</p>
-          <p>{!guessing ? "A missing grade is better than a wrong one. A student can add a missing class, but may never notice a wrong GPA."
-            : thisGpa === rightGpa ? `The same as the clear grades give. This time the guesses didn’t change it.`
-            : `The clear grades alone give ${rightGpa}. Some guesses may be right, but nothing here tells the student which.`}</p>
-        </div>
+          <p className="note">This copy uses sample grades and counts every class the same.</p>
+        </details>
       </div>
-      <p className="note sorter-about">A small version of 4pointO’s parser, with sample grades. It runs on this page and sends nothing. “Guess instead” is a simple reader I made for comparison. GPA here counts every class the same, with 93% as an A and 90% as an A-.</p>
       <p className="sr" role="status">{spoken}</p>
     </div>
   );
